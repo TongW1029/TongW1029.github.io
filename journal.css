@@ -1,0 +1,159 @@
+/* Research plates and interactive methods */
+.hero .wrap{padding-top:54px;padding-bottom:54px}
+.hero h1{font-size:clamp(74px,7vw,105px);margin-bottom:15px}
+.bio{width:51%}
+.bio p{max-width:564px;font-size:clamp(16px,1.2vw,18px);margin:19px 0 13px;line-height:1.62}
+.bio p+p{margin-top:0}
+.bio .social{margin-top:24px}
+#wave{width:71%;left:48%;height:min(77%,465px);top:13%;mask-image:linear-gradient(to right,transparent 2%,#000 19%),linear-gradient(180deg,transparent,#000 9% 90%,transparent);mask-composite:intersect}
+.fieldtabs{display:flex;margin:35px 0 0;gap:18px}
+.fieldtabs button{display:flex;align-items:center;text-align:left;gap:13px;border-bottom:2px solid var(--line);padding:12px 0 17px;font-size:clamp(16px,1.38vw,20px);letter-spacing:-.014em;font-weight:500;flex:1;line-height:1.3;color:#465e6d}
+.fieldtabs button span,.stepno{font-size:12px;letter-spacing:.1em;font-weight:600;color:var(--teal)}
+.fieldtabs button[aria-pressed=true],.fieldtabs button:hover{border-color:var(--teal);color:var(--teal)}
+#fieldpanel{padding:38px 0 0;display:grid;grid-template-columns:39% 1fr;gap:6%;align-items:start}
+.frontispiece{background:#eaf2ef;border:1px solid #d5e4df;border-radius:12px;overflow:hidden}
+.illustration{position:relative;display:grid;place-items:center;padding:7% 0;background:radial-gradient(ellipse at center,#fffef8 15%,#f2f6ef 52%,transparent 72%)}
+.illustration:before,.illustration:after{position:absolute;content:'';width:66%;aspect-ratio:1;border-radius:50%;border:1px solid #71939245}
+.illustration:after{width:71%;border-style:dashed}
+.illustration .engraving{width:69%;position:relative;z-index:2;animation:appear .5s ease-out}
+.ruling{position:absolute;left:5%;height:86%;width:2.7%;background:repeating-linear-gradient(to bottom,#3c827b66 0 1px,transparent 1px 13px);mask-image:linear-gradient(90deg,#000 45%,transparent 45%)}
+.platefoot{border-top:1px solid #cedfda;margin:0 7%;padding:16px 0 23px;display:grid;gap:4px}
+.platefoot span{font:22px var(--serif);letter-spacing:-.018em}
+.platefoot small{font-size:14px;color:var(--teal)}
+.fieldtext{animation:appear .3s ease-out}
+.fieldtext>h3{font:clamp(29px,2.3vw,36px)/1.14 var(--serif);letter-spacing:-.025em;margin:2px 0 14px}
+.fieldtext>p{margin-bottom:18px}
+.fieldtext>a{display:grid;gap:4px;padding:13px 0;border-top:1px solid var(--line)}
+.fieldtext strong{font-size:17px;font-weight:600}
+.fieldtext strong svg{float:right;color:var(--teal)}
+.fieldtext a span{color:var(--text);font-size:15px;max-width:95%}
+.fieldtext .method{padding-top:12px;margin:0;border-top:1px solid var(--line)}
+.fieldtext .method summary{font-size:15px}
+.papers article{display:grid;align-items:center;grid-template-columns:138px 1fr;gap:0 30px;padding:32px 0}
+.papers article[hidden]{display:none}
+.thumb{display:block;padding:6px 0;transition:transform .3s}
+.thumb:hover{transform:translateY(-3px)}
+.thumb .engraving{width:100%}
+article .papertext{padding-right:150px}
+article>details{grid-column:2}
+article summary{top:54px}
+article .figure{margin-bottom:0}
+.studytitle{display:grid;grid-template-columns:1fr 17%;gap:5%;align-items:center;margin:30px 0 40px}
+.studytitle .kicker{margin:0 0 18px}
+.studytitle .meta{font-size:16px;margin-top:17px}
+.studytitle h1{font-size:clamp(42px,4vw,65px)}
+.studytitle .engraving{width:100%;max-width:205px;justify-self:center}
+.narrative{padding-top:6px}
+.workflow{margin:58px 0 0;padding:36px 4% 32px;background:linear-gradient(105deg,#edf4f2,#f5f7f2);border:1px solid #d9e6e1;border-radius:16px}
+.workflow h2,.extension h2{margin-top:12px}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);position:relative;margin:30px 0 24px}
+.stages button{position:relative;display:grid;justify-items:center;grid-template-rows:110px 32px auto auto;gap:8px;padding:0 5px;align-content:start}
+.mini{width:100%;display:grid;place-items:center;transition:transform .22s}
+.mini .engraving{height:97px;max-width:100%}
+.mini svg{width:min(100%,185px);font-family:Georgia,serif}
+.stages button:before{position:absolute;content:"";left:0;right:0;top:134px;height:1px;background:#9eb9b5}
+.stages button:first-child:before{left:50%}
+.stages button:last-child:before{right:50%}
+.stepno{position:relative;display:grid;place-items:center;width:32px;height:32px;border:1px solid #90b6b1;background:#f9fcf9;border-radius:50%;letter-spacing:0;box-shadow:0 0 0 6px #eff5f1}
+.stages button[aria-pressed=true] .stepno{background:var(--teal);color:white;border-color:var(--teal)}
+.stages button[aria-pressed=true] strong{color:var(--teal)}
+.stages button:hover .mini{transform:translateY(-4px)}
+.stages strong{font-weight:600;line-height:1.35;margin-top:3px}
+.stages small{color:var(--muted);font-size:14px;line-height:1.3}
+#decision{border-top:1px solid #c6dbd4;padding:21px 0 0;display:grid;grid-template-columns:22% 1fr;gap:4%;align-items:baseline}
+#decision strong{font:23px/1.25 var(--serif);color:var(--teal)}
+#decision p,.extension p:first-child{margin:0}
+.extension{border-top:1px solid var(--line);padding:40px 0;display:grid;grid-template-columns:40% 1fr;gap:9%}
+.locate{margin-top:16px;font-weight:500;color:var(--teal);font-size:15px;border-bottom:1px solid #aacdc8}
+.extension h2{font-size:clamp(27px,2.4vw,36px)}
+.lab .tabs{row-gap:4px}
+.cohortfig{text-align:center;margin-top:22px}
+.trunk{display:grid;line-height:1.45}
+.trunk strong,.branch b{font:28px/1.2 var(--serif)}
+.exclusion{margin:10px auto;font-size:13px;display:flex;justify-content:center;align-items:center;color:#825738;gap:10px}
+.exclusion:before,.exclusion:after{content:"";width:22px;height:1px;background:#b79376}
+.retained{width:62%;margin:auto;padding:10px;background:var(--pale);border-radius:10px}
+.cohortfig svg{display:block;width:100%;height:48px;fill:none;stroke-width:2}
+.branch{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.branch>div{display:grid;gap:5px;padding:13px 5px;border-top:2px solid #21837e;background:#f1f8f5}
+.branch>div+div{border-color:#325170;background:#f2f6f9}
+.branch small{font-size:12px;color:var(--text)}
+.clockline,.formula,.inset{display:flex;align-items:center;justify-content:space-evenly;gap:10px}
+.clockline{color:var(--teal);margin-top:18px}
+.clockline i{flex:1;background:repeating-linear-gradient(90deg,#4a8f87 0 1px,transparent 1px calc(100% / 24));height:13px;border-bottom:2px solid var(--teal);border-right:1px solid var(--teal)}
+.formula{border-top:1px solid var(--line);padding-top:12px;font-size:13px;text-align:center}
+.formula b{display:block;color:var(--teal);font:22px var(--serif)}
+.calview{margin-top:13px}
+.calview details{margin-top:12px}
+.pathmap{position:relative;margin:6px auto 14px;width:100%}
+.pathmap svg{display:block;width:100%}
+.pathmap .engraving{position:absolute;left:7.2%;top:56%;width:16%}
+.pathmap .engraving+.engraving{left:auto;right:7.2%}
+article .calview summary{position:static;padding:4px 0;list-style:revert}
+.benchmark{margin-top:17px}
+.benchmark table{font-variant-numeric:tabular-nums}
+.bio p{max-width:555px}
+.pathmap .via,.pathmap .direct{transition:opacity .25s}
+.inset svg,.inset .engraving{width:42%}
+.inset span{line-height:2;font-size:14px}
+@media(max-width:1000px){
+ .fieldtabs{gap:12px}.fieldtabs button{gap:7px}
+ #fieldpanel{grid-template-columns:37% 1fr;gap:4%}
+ .papers article{grid-template-columns:112px 1fr;gap:0 18px}
+ .papertext{padding-right:0!important}
+ article summary{position:static;padding:12px 0 0}
+ .stages strong{font-size:15px}
+ .stages small{font-size:12.5px}
+ .hero .bio{width:56%}#wave{left:53%}
+}
+@media(max-width:780px){
+ .studytitle h1{font-size:38px}
+ .fieldtabs button{font-size:15px}
+ .fieldtabs{gap:8px;margin-top:18px}
+ .platefoot span{font-size:19px}
+ .platefoot small{font-size:13px}
+ #decision,.extension{display:block}
+ #decision p,.extension>div+div{margin-top:12px}
+ .stages{grid-template-columns:1fr 1fr;gap:20px 6px}
+ .stages button:before{display:none}
+ .stages button{grid-template-rows:80px 28px auto auto}
+ .mini .engraving{height:74px}.mini svg{max-height:80px}
+ .stepno{width:28px;height:28px}
+ .studytitle{grid-template-columns:1fr 21%}
+}
+@media(max-width:650px){
+ .hero .wrap{padding:34px 0 0}.hero .bio{width:100%}
+ .bio p{font-size:15.5px;margin:16px 0 11px}
+ .hero h1{font-size:68px}
+ #wave{position:relative;left:-16%;width:136%;height:43vw;top:0}
+ .fieldtabs{display:grid;gap:0}
+ .fieldtabs button{gap:15px;font-size:17px;padding:12px 0}
+ .fieldtabs button[aria-pressed=true]:after{content:'●';font-size:11px;margin-left:auto}
+ #fieldpanel{display:block;padding-top:22px}
+ .frontispiece{display:flex;align-items:center;margin-bottom:23px}
+ .illustration{padding:4% 0;width:36%;flex:none}
+ .illustration .engraving{width:80%}
+ .illustration:before,.illustration:after,.ruling{display:none}
+ .platefoot{margin:0 10px 0 0;padding:13px 0;border:0}
+ .fieldtext>p,.fieldtext a span{font-size:15px}
+ .papers article{grid-template-columns:1fr;padding:25px 0}
+ .thumb{position:absolute;right:0;top:23px;width:74px;padding:0}
+ .papertext h3,.papertext .meta{margin-right:81px}
+ .papertext .meta{font-size:12px}
+ .papers h3{font-size:24px;line-height:1.18}
+ .papertext p{font-size:15px}
+ article>details{grid-column:1}.tags{font-size:13px}
+ .studytitle{display:block;position:relative;margin:25px 0}
+ .studytitle .engraving{position:absolute;right:0;top:-9px;width:70px}
+ .studytitle .kicker{width:calc(100% - 78px);font-size:11px;min-height:47px}
+ .studytitle h1{text-wrap:pretty;font-size:36px}
+ .studytitle .meta{font-size:14px;margin-top:12px}
+ .workflow{margin:30px 0 0;padding:22px 12px}
+ .workflow h2{font-size:27px}
+ .stages{gap:22px 6px}
+ .stages button{padding:0 2px}
+ #decision p{font-size:15px}
+ .detail .bodytext{margin-top:32px}
+ .pathmap text{font-size:19px}
+ .inset span{font-size:12px}
+}
