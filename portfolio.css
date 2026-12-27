@@ -1,0 +1,108 @@
+/* Academic home. Keep the first screen compact, with a single animated figure. */
+.skip:not(:focus){clip-path:inset(100%);pointer-events:none}
+.shell{height:70px}
+.brand{font-size:25px}.brand .mark{width:34px}
+nav{gap:34px}
+nav .cvlink{color:var(--teal)}
+.hero .wrap{display:grid;grid-template-columns:54fr 46fr;align-items:center;padding:38px 0 40px;gap:18px}
+.hero .bio{width:auto;animation:none;min-width:0}
+.hero h1{font-size:clamp(56px,4.7vw,64px);font-weight:400;letter-spacing:-.043em;margin:0 0 8px -2px}
+.discipline{font-size:clamp(17px,1.44vw,21px);line-height:1.35;font-weight:600;letter-spacing:-.02em;color:var(--teal)}
+.program{font-size:16px;color:var(--ink);line-height:1.45;margin-top:13px;font-weight:500}
+.hero .bio p{font:400 clamp(16px,1.2vw,17.5px)/1.54 'Segoe UI',Arial,sans-serif;max-width:595px;margin:14px 0 0}
+.hero .bio p+p{margin-top:8px}
+.partner{color:var(--teal);font-weight:600;white-space:nowrap}
+.medal{font-size:14px;font-weight:500;color:#80551a;display:flex;align-items:center;gap:7px;line-height:1.35;width:fit-content;margin:12px 0 0}
+.medal svg{width:18px;flex:none}
+.resume-links,.bio .social,.actions{display:flex;gap:20px;flex-wrap:wrap;align-items:baseline}
+.resume-links{margin:19px 0 0;gap:8px 20px}
+.resume-links a{font-size:15px;color:var(--teal);font-weight:600;line-height:1.6;border-bottom:1px solid #8db9b3}
+.resume-links a:hover{border-color:var(--teal)}
+.bio .social{margin-top:12px;gap:22px}
+.social a{gap:3px;font-size:14px}
+.social .icon,.actions .icon,.resume-links .icon,nav .icon,.demolink .icon{width:15px;height:15px}
+.surface{position:relative;margin:0 -4% 0 -2%;align-self:center;min-width:0}
+.surface canvas{display:block;width:100%;aspect-ratio:1.42;mask-image:linear-gradient(to right,transparent 0%,black 9% 91%,transparent 100%)}
+.surface figcaption{position:absolute;bottom:1%;right:8%;display:flex;align-items:center;gap:10px;color:#536f75;font-size:12px;letter-spacing:.015em}
+.surface figcaption i{margin:0 4px}
+.motion{width:29px;height:29px;border-radius:50%;border:1px solid #b1cac6;color:var(--teal);font:13px/1 Arial}
+.collection,.more{padding:35px 0 52px;border-top:1px solid var(--line)}
+.collection h2,.more h2,footer h2{font-size:clamp(31px,2.65vw,41px);line-height:1.18;letter-spacing:-.035em}
+.collection h2{margin-bottom:20px}
+.collection .papers{display:grid;grid-template-columns:1fr 1fr;gap:30px 5%}
+.collection .papers article,.more article{padding:0;border:none;min-width:0}
+.collection .papers article{display:flex;flex-direction:column;align-items:stretch}
+article .synopsis,article .actions{padding:0}
+.highlight .study-head{display:grid;grid-template-columns:minmax(0,1fr) 29%;gap:16px;align-items:center}
+.highlight .study-label{grid-row:1;grid-column:1}
+.highlight .publine{margin:0}
+.collection .papers article.highlight{border-top:1px solid var(--line);padding-top:22px}
+.highlight .medal{margin-top:10px}
+.cover{grid-column:2;grid-row:1;display:block;overflow:hidden;background:#f5efe4;max-width:158px;justify-self:end}
+@media(max-width:780px){.highlight .study-head{grid-template-columns:minmax(0,1fr) min(29%,135px);gap:13px}}
+@media(max-width:440px){.highlight .study-head{grid-template-columns:minmax(0,1fr) 26%;gap:9px}.collection .papers .study-label h3{font-size:23px;line-height:1.14}.hero .medal{max-width:97%}}
+
+.cover img{display:block;width:100%;height:auto;aspect-ratio:1.6;object-fit:cover}
+.cover:hover{opacity:.94}
+.publine{color:var(--muted);font-size:14px;margin-top:18px;line-height:1.5}
+.collection .papers h3,.more h3{font:400 clamp(25px,2.05vw,32px)/1.13 var(--serif);letter-spacing:-.023em;margin:8px 0 0;text-wrap:pretty}
+.synopsis p{margin-top:12px;line-height:1.56}
+.synopsis .methods{color:var(--teal);font-size:14px;font-weight:500;line-height:1.5;margin-top:13px}
+.highlight .actions{margin-top:auto;padding-top:15px}
+.actions{font-size:14px;gap:6px 20px;font-weight:600}
+.actions .icon{color:var(--teal)}
+.more{padding-bottom:37px}
+.more h2{margin-bottom:10px}
+.more article{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:22px 0}
+.more article+article{border-top:1px solid var(--line)}
+.more h3{font-size:clamp(22px,1.8vw,27px);margin-top:4px}
+.more .methods{margin-top:7px;font-weight:400;color:var(--text)}
+.more .publine{margin:0;font-size:13px}
+.more .actions{justify-content:flex-end;max-width:295px}
+footer .wrap{padding:39px 0}
+footer h2{font-size:28px;margin:0}
+footer p{line-height:1.75}
+footer .address{font-size:19px;margin-bottom:10px;display:inline-block}
+.studytitle{display:block;margin-bottom:34px}
+.studytitle h1{width:auto;max-width:1010px;margin:0;font-size:clamp(35px,4vw,59px);text-wrap:balance}
+.studytitle .studyline{font-size:16px;margin-bottom:10px}
+.studytitle .meta{margin-top:12px}
+.narrative .demolink{font-weight:600;color:var(--teal);display:block;margin:15px 0}
+.detail-demo{scroll-margin-top:6px}
+@media(max-width:970px){
+ .hero .wrap{grid-template-columns:56fr 44fr;gap:0}
+ .surface{margin:0 -8% 0 0}
+ .surface figcaption{position:static;justify-content:center;font-size:11px}
+ .hero .bio p{font-size:16px}
+ .more article{grid-template-columns:1fr;gap:10px}
+ .more .actions{justify-content:flex-start;max-width:none}
+}
+@media(max-width:780px){
+ .hero .wrap{display:flex;flex-direction:column;align-items:stretch;padding:30px 0 23px}
+ .bio{max-width:620px}
+ .surface{width:min(100%,445px);margin:8px auto 0}
+ .surface canvas{margin-top:-4%;margin-bottom:-4%}
+ .surface figcaption{justify-content:flex-end}
+ .collection .papers{display:flex;flex-direction:column;gap:30px}
+ .collection,.more{padding:26px 0 33px}
+ .collection h2{margin-bottom:20px}
+ .publine{margin-top:13px;font-size:13.5px}
+ .shell{height:65px}
+ nav{gap:18px}
+ .resume-links{gap:8px 16px}
+ .resume-links a{font-size:14px}
+ .more article{padding:17px 0}
+ .bio .social{gap:16px}
+ .hero .bio p{line-height:1.52}
+ .medal{font-size:13.5px}
+ .program{font-size:15px}
+}
+@media(max-width:420px){.resume-links{gap:8px 11px}.resume-links .icon{width:13px}.discipline{font-size:16.5px}.brand{font-size:23px}.actions{gap:8px 13px}.actions a{font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.biolinks{display:flex;gap:12px 22px;flex-wrap:wrap;align-items:baseline;margin-top:18px}
+.biolinks .resume-links,.biolinks .social{margin:0}
+.biolinks .social{gap:16px}
+.prize{white-space:nowrap}
+@media(min-width:1100px){.hero .wrap{padding:25px 0 27px}.hero .bio p{font-size:16px;line-height:1.53;max-width:610px}.hero .wrap{grid-template-columns:55fr 45fr}.bio .medal{margin-top:11px}}
+

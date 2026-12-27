@@ -5,7 +5,7 @@ const skills = {
 };
 const studies = {
  km:{
- slug:"survival-curves",title:"Multimodal LLM Extraction of Kaplan–Meier Curves",short:"Survival curve extraction",
+ slug:"survival-curves",title:"LLM-Assisted Survival Curve Extraction",short:"Survival curve extraction",
  type:"Weill Cornell Medicine · Methods prototype",date:"Spring 2026",field:"Survival analysis",
  compact:"WCM · Methods prototype",tiny:"WCM · Prototype",
  skills:{
@@ -29,31 +29,31 @@ const studies = {
  url:"https://github.com/TongW1029/Kaplan-Meier-Curve-LLM-extraction-Log-rank-Analysis"
  },
  virta:{
- slug:"kidney-outcomes",title:"Mixed-Effects Analysis of Kidney Outcomes with Virta Health",short:"Kidney outcomes",field:"Real-world evidence",
- type:"Weill Cornell Medicine · Clinical collaboration",date:"May – Oct 2026",
- compact:"WCM · Clinical collaboration",tiny:"WCM · Collaboration",
+ slug:"kidney-outcomes",title:"Kidney Outcomes in Digital Diabetes Care",short:"Kidney outcomes",field:"Real-world evidence",
+ type:"Virta Health · Digital health capstone",date:"May – Oct 2026",
+ compact:"Virta Health · Capstone",tiny:"Virta Health",
  skills:{
   "R": "The R workflow turns daily ketone readings into exposure measures and fits longitudinal models for repeated kidney measurements.",
   "Cohort design": "Eligibility combines type 2 diabetes, stage 3a–4 chronic kidney disease, and a baseline eGFR measurement. The time window for ketones starts at the first recorded reading.",
   "Mixed-effects models": "Random-intercept models in lme4 account for repeated observations. Numeric and categorical time distinguish the annual slope from changes at each visit.",
   "Sensitivity analysis": "Comparing annual slopes under different recording requirements shows how the estimates change as the available sample shrinks.",
-  "Project management": "Coordinated a two-person team, documented meetings with Virta Health collaborators, and combined both analysts’ results for the report and presentation."
+  "Project management": "Coordinated project milestones with Virta Health collaborators, documented meetings, and combined both analysts’ results for the report and presentation."
 },
  summary:"Across 2,872 kidney function measurements in remote diabetes care, most of the estimated improvement occurred in year one. A separate analysis examined whether early ketone readings tracked with later changes in kidney function.",
  question:"Did kidney function change at a steady rate over two years?",
  why:"A single annual slope can hide a change in direction. The study examined kidney function over time and asked a separate question about early blood ketone measurements and later kidney outcomes.",
- data:"The team worked with de-identified routine-care data from adults with type 2 diabetes and stage 3a–4 chronic kidney disease. The fully adjusted model used 2,872 estimated glomerular filtration rate (eGFR) measurements from 1,318 adults.",
+ data:"The Virta Health study used de-identified routine-care data from adults with type 2 diabetes and stage 3a–4 chronic kidney disease. The fully adjusted model used 2,872 estimated glomerular filtration rate (eGFR) measurements from 1,318 adults.",
  method:"Separate random-intercept models represented time as a continuous variable or as visit categories. Both adjusted for age, BMI, gender, HbA1c, CKD group, and five baseline medication indicators. Separate paired-change regressions related early beta-hydroxybutyrate (BHB) exposure to eGFR change at each follow-up.",
  build:"The 180-day window starts at the first BHB reading. Measured zeros count as observations, while days without a reading stay out of the denominator. Residual checks and sensitivity analyses addressed model fit and variation in recording frequency.",
- role:"Project manager for a two-person team working with Virta Health clinicians and researchers. Led cohort construction and exposure definition, fitted the models in R, and integrated both analysts’ findings for the final report and presentation.",
- award:"Best Capstone Presentation Award — Gold · Team award",
+ role:"I managed the project with Virta Health clinicians and researchers, led cohort construction and exposure definition, fitted the models in R, and integrated both analysts’ findings for the final report and presentation.",
+ award:"Virta Health · Best Capstone Presentation Award — Gold",
  finding:"The adjusted annual slope was +3.38 mL/min/1.73 m² (95% CI 2.96 to 3.81). The visit model estimated a rise of 6.60 in year one and a change of −0.79 in year two. The second interval included zero.",
  limit:"There was no untreated comparison group. Recording frequency and follow-up may reflect health status. Only 264 participants had paired baseline and two-year urine albumin-to-creatinine ratios.",
  next:"Examine missing follow-up more closely and compare trajectories against an appropriate external cohort before attributing changes to care.",
  lab:"Follow the cohort through two years",caption:"Capstone · Aggregate estimates",source:"Final capstone report, Figure 2, Tables 2 and 3B, Supplement S1. Partner data and internal materials are restricted."
  },
  covid:{
- slug:"covid-risk",title:"Logistic Regression and Random Forests for COVID-19 Risk Prediction",short:"COVID-19 risk prediction",type:"Weill Cornell Medicine · Prediction study",date:"Fall 2026",field:"Clinical machine learning",
+ slug:"covid-risk",title:"Early Prediction of Clinical Deterioration",short:"COVID-19 risk prediction",type:"Weill Cornell Medicine · Prediction study",date:"Fall 2026",field:"Clinical machine learning",
  compact:"WCM · Prediction study",tiny:"WCM · Prediction",
  skills:{
   "R": "The analysis linked simulated admissions to time-stamped results and used the same patient splits for each model.",
@@ -75,7 +75,7 @@ const studies = {
  lab:"Compare prediction models",caption:"Internal validation · Synthetic data",source:"Original prediction report, Table 1 and Figures 1–3. Follow-up analyses use the same split and recomputed logistic predictions."
  },
  mediation:{
- slug:"night-shift",title:"Mediation Analysis of Night Shifts, Oxidative Stress and Thyroid Nodules",short:"Night shifts and nodules",type:"Occupational health · Research collaboration",date:"Observational study",field:"Causal mediation",
+ slug:"night-shift",title:"Night Shift Work and Thyroid Nodules",short:"Night shifts and nodules",type:"Occupational health · Research collaboration",date:"Observational study",field:"Causal mediation",
  compact:"Occupational health · Collaboration",tiny:"Shift work · Collaboration",
  skills:{
   "Python": "The Python workflow used NumPy and statsmodels for the mediator and outcome models, with ultrasound coding checked against the source grades.",
@@ -97,7 +97,7 @@ const studies = {
  lab:"Explore the proposed pathways",caption:"Observational study · Model-based differences",source:"November 5 analysis, Python mediation and sensitivity tables. Only group-level summaries are shown."
  },
  thyroid:{
- slug:"thyroid-genomics",title:"Single-Cell and Bulk Expression Analysis of GAS6–AXL Signaling in Thyroid Cancer",short:"Thyroid cancer genomics",type:"Cancer genomics · Research collaboration",date:"Feb 2023 – Oct 2024",field:"Cancer genomics",
+ slug:"thyroid-genomics",title:"Thyroid Cancer Genomics",short:"Thyroid cancer genomics",type:"Cancer genomics · Research collaboration",date:"Feb 2023 – Oct 2024",field:"Cancer genomics",
  compact:"Cancer genomics · Collaboration",tiny:"Genomics · Collaboration",
  skills:{
   "Genomic data interpretation": "Interpreted the team’s findings across single-cell profiles and bulk tissue comparisons, keeping cell counts separate from specimen counts.",
@@ -117,7 +117,7 @@ const studies = {
  lab:"Trace the evidence across assays",caption:"Manuscript collaboration · Team analysis",source:"Collaborative manuscript, Figures 1–3 and S2. The manuscript and laboratory figures are not distributed here."
  },
  glottic:{
- slug:"glottic-survival",title:"Cox Regression and Kaplan–Meier Analysis of Glottic Cancer Survival",short:"Glottic cancer survival",type:"Weill Cornell Medicine · Oncology analysis",date:"2026",field:"Survival analysis",
+ slug:"glottic-survival",title:"Glottic Cancer Survival Analysis",short:"Glottic cancer survival",type:"Weill Cornell Medicine · Oncology analysis",date:"2026",field:"Survival analysis",
  compact:"WCM · Oncology analysis",tiny:"WCM · Oncology",
  skills:{
   "R": "The survival package handles follow-up in months, counts deaths from any cause as events, and treats last contact as censoring.",
@@ -138,7 +138,7 @@ const studies = {
  lab:"Read the adjusted hazard ratios",caption:"Overall mortality · 95% confidence intervals",source:"Glottic cancer analysis, Section 4 and Table 1. Diagnostics and interval estimates are follow-up analyses."
  },
  nlp:{
- slug:"review-sentiment",title:"Transformer-Based Sentiment Analysis of Chinese Book Reviews",short:"Review sentiment",type:"Wenzhou University · NLP application",date:"June 2023",field:"Natural language processing",
+ slug:"review-sentiment",title:"Transformer-Based Sentiment Analysis",short:"Review sentiment",type:"Wenzhou University · NLP application",date:"June 2023",field:"Natural language processing",
  compact:"Wenzhou University · NLP",tiny:"Wenzhou · NLP",
  skills:{
   "Python": "Beautiful Soup and pandas supported collection and cleaning of 1,370 nonempty Chinese book reviews.",
