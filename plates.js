@@ -1,48 +1,3 @@
-const fields={
- ai:{title:'From figures to evidence',img:'neuron',
- focus:'Human review and model evaluation',
- text:'A tick on a survival curve can be mistaken for an event. A risk score can look convincing even when it overstates the probability of illness. These projects make both kinds of error easier to inspect.',
- lines:[
- ['km','Multimodal extraction','Convert estimated event and censoring times into editable JSON, then compare corrected Kaplan–Meier curves.'],
- ['covid','Prediction and calibration','Compare six model specifications on simulated admissions. Examine test errors, calibration, and the effect of adding vital signs.'],
- ['nlp','Natural language processing','Pair Chinese reviews with pretrained sentiment predictions for inspection in their original context.']],
- tools:'Python · R · JSON Schema · Transformers'},
- bio:{title:'Clinical outcomes over time',img:'virta',focus:'Survival and longitudinal methods',
- text:'An average slope can obscure two distinct periods of follow-up. A single hazard ratio can do the same. These studies examine how the choice of time scale shapes interpretation.',
- lines:[
- ['virta','Longitudinal modeling','Contrast a random-intercept annual slope with visit-specific changes in kidney function.'],
- ['glottic','Survival analysis','Estimate adjusted mortality hazards, test proportionality, and examine stage contrasts across follow-up.'],
- ['mediation','Causal mediation methods','Separate proposed direct and indirect pathways, then evaluate overlap and bootstrap uncertainty.'],
- ['thyroid','Cancer genomics','Interpret evidence from single-cell profiles, bulk expression, and exploratory survival comparisons.']],
- tools:'R · survival · lme4 · SAS · statsmodels'},
- data:{title:'Defining a clinical cohort',img:'scope',focus:'Clinical records and data quality',
- text:'A missing reading, a measured zero, and an observation outside the analysis window have different meanings. Distinguishing them changes which patients and measurements enter a model.',
- lines:[
- ['virta','Exposure construction','Anchor each 180-day window at the first ketone reading and check how the cohort changes.'],
- ['covid','Longitudinal record linkage','Link simulated time-stamped results to admissions, check join cardinality, and quantify measurement coverage.'],
- ['mediation','Outcome reconciliation','Check an inverted binary field against ultrasound grades before modeling.']],
- tools:'SQL · pandas · dplyr · R Markdown'}
-};
-function expertise(){
- return `<section id="expertise" class="wrap expertise"><h2>Research expertise</h2>
- <div class="fieldtabs">${profile.expertise.map((key,i)=>`<button data-field="${key}" aria-controls="fieldpanel"><span>0${i+1}</span>${skills[key][0]}</button>`).join('')}</div>
- <div id="fieldpanel"></div><div id="experiments"></div></section>`
-}
-function openField(k){
- const f=fields[k],root=$('#fieldpanel');
- const demo=$('#experiments'),available=['km','nlp'].filter(key=>order.includes(key));
- demo.hidden=k!=='ai'||!available.length;
- if(!demo.hidden&&!demo.childElementCount)mountExperiment(demo,available);
- $$('.fieldtabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.field===k));
- const more={ai:['Model evaluation','In the simulated hospital cohort, baseline logistic regression had the lowest validation Brier score. An independent test split then allowed assessment of calibration and discrimination.'],
- bio:['Oncology in SAS','For primary central nervous system lymphoma, PROC LIFETEST compared overall survival by EBER status. Risk tables accompanied the Kaplan–Meier curves.'],
- data:['Hospital data in SQL','Two LEFT JOINs and a common table expression preserved physicians with no lab orders in a hospital database exercise. Counting the order ID kept those physicians in the denominator with a count of zero.']}[k];
- const figKey=f.lines.find(([key])=>order.includes(key))?.[0];
- root.innerHTML=`<div class="frontispiece">${figKey?`<a class="fieldfig" href="${link(figKey)}">${resultFigure(figKey)}<span>${studies[figKey].short} ${icon('up')}</span></a>`:''}<div class="platefoot"><span>${f.focus}</span><small>${f.tools}</small></div></div>
- <div class="fieldtext"><h3>${f.title}</h3><p>${f.text}</p>
- ${f.lines.filter(([key])=>order.includes(key)).map(([key,name,detail])=>`<a href="${link(key)}"><strong>${name} ${icon('up')}</strong><span>${detail}</span></a>`).join('')}
- <details class="method"><summary>${more[0]}</summary><p>${more[1]}</p></details></div>`
-}
 const routes={
  km:[
  ['Read the plot','2 study groups','The image prompt asks the model to identify the time scale, name each group, and distinguish vertical drops from censoring ticks. Available risk counts help constrain the reconstruction.','lens'],
@@ -128,10 +83,7 @@ function workflow(k){
  <div id="decision" aria-live="polite"></div></section>`
 }
 function initPlates(){
- if(!id){
-  $$('.fieldtabs button').forEach(b=>b.onclick=()=>openField(b.dataset.field));
-  openField(profile.expertise[0]);
- }else if($('.stages')){
+ if($('.stages')){
   const btns=$$('.stages button');
   btns.forEach((b,i)=>b.onclick=()=>{
    btns.forEach(x=>x.setAttribute('aria-pressed',x===b));

@@ -1,7 +1,9 @@
 const config=window.PORTFOLIO;
 const param=new URLSearchParams(location.search).get("focus");
-const focusKey=['ai','biostatistics','clinical'].includes(param)?param:'default';
-const profile=config.profiles[focusKey],query=focusKey==='default'?'':'?focus='+focusKey;
+const aliases={ai:'ml',biostatistics:'biostats',clinical:'digital-health',digital:'digital-health',digitalhealth:'digital-health',cancer:'oncology',biostat:'biostats'};
+const target=Object.hasOwn(aliases,param)?aliases[param]:param;
+const focusKey=Object.hasOwn(config.profiles,target)?target:'default';
+const profile=config.profiles[focusKey],query=focusKey==='default'?'':'?focus='+encodeURIComponent(param);
 const order=profile.order.filter(id=>config.projects[id].visible);
 const id=document.body.dataset.page||'';
 const home='index.html'+query,link=k=>studies[k].slug+'.html'+query;
@@ -19,33 +21,15 @@ const icons={
 };
 const icon=(name)=>`<svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
 const logo=`<svg class="mark" viewBox="0 0 44 36" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">${Array.from({length:5},(_,i)=>`<path d="M1 ${14+i*4}C15 ${-16+i*5} 27 ${48+i*4} 43 ${4+i*4}"/>`).join('')}</svg>Tong Wu`;
-const cv=/^[a-z0-9_-][a-z0-9_.-]*\.pdf$/i.test(profile.cv)?profile.cv:'';
-const socials=`<div class="social">${[[mail,'Email'],['https://github.com/TongW1029','GitHub'],['https://www.linkedin.com/in/tong-wu1029','LinkedIn'],...(cv?[[cv,'CV']]:[])].map(([href,k])=>`<a href="${href}">${icon(k.toLowerCase())}${k}</a>`).join('')}</div>`;
-
-const head=`<a class="skip" href="#main">Skip to content</a><header><div class="wrap shell"><a class="brand" href="${home}">${logo}</a><button aria-label="Menu" aria-controls="nav" aria-expanded="false" class="menu">${icon('menu')}</button><nav id="nav">${['About','Research','Expertise'].map(n=>`<a href="${id?home:''}#${n.toLowerCase()}" ${(id?'Research':'About')===n?'class="active"':''}>${n}</a>`).join('')}<a class="contact" href="#contact">Contact ${icon('up')}</a></nav></div></header>`;
-const foot=`<footer id="contact"><div class="wrap"><div><div class="kicker">Contact</div><h2>Get in touch</h2><a class="address" href="${mail}">tow4004@med.cornell.edu ${icon('up')}</a></div><div>${socials}<p>Tong Wu &nbsp; · &nbsp; New York, NY</p></div><a class="back" href="#top">Back to top ↑</a></div></footer>`;
-const studyHeading=k=>studies[k].title.replace('Virta Health','<strong class="partner">Virta Health</strong>');
-function overview(){
- return `<main id="main"><section class="hero" id="about"><div class="wrap">
- <div class="bio"><h1>Tong Wu<span>.</span></h1>
- <div class="degree">M.S. in Biostatistics and Data Science</div><div class="institution">Weill Cornell Medicine</div>
- <p>${esc(profile.intro).replaceAll("Virta Health",'<strong class="partner">Virta Health</strong>').replaceAll("\n\n","</p><p>")}</p>${socials}</div>
- ${mapView()}</div></section>
- <section class="wrap selected" id="research"><div id="selected"><h2>Selected research</h2>${finder()}</div>
- <div class="papers">${order.map(k=>{const s=studies[k];return `<article data-key="${k}"><a class="resultfig" href="${link(k)}">${resultFigure(k)}</a><div class="papertext"><div class="studyline">${studyLine(k)}</div>
- <h3><a href="${link(k)}">${studyHeading(k)}&nbsp;${icon('up')}</a></h3><div class="matchnote" hidden></div><p>${s.summary}</p>
- ${skillRow(k,'list')}</div>
- <details><summary>Explore figure ${icon('down')}</summary><div class="figure"></div></details></article>`}).join('')}</div><p class="empty" hidden>No studies in this selection.</p></section>${expertise()}</main>`;
-}
 function project(k){
  if(!order.includes(k))return `<main id="main" class="wrap"><h1>Study unavailable</h1><p><a href="${home}">View research</a></p></main>`;
  const s=studies[k],next=order[(order.indexOf(k)+1)%order.length];
  return `<main id="main" class="wrap detail"><a class="crumb" href="${home}#selected">← &nbsp; All research</a>
- <div class="studytitle"><div><div class="studyline">${studyLine(k)}</div><h1>${studyHeading(k)}</h1>
- <div class="meta">${s.field} &nbsp; · &nbsp; ${s.date}</div></div></div>
+ <div class="studytitle"><div><div class="studyline">${byline(k)}</div><h1>${s.title}</h1>
+ <div class="meta">${s.field}</div></div></div>
  <div class="layout"><div class="narrative"><h2>${s.question}</h2><p>${s.why}</p>
- <h3>Tong Wu’s contribution</h3><p>${s.role}</p>${s.award?`<div class="award">${s.award}</div>`:''}
- ${skillRow(k,'detail')}${k==='km'?'<div class="pipeline"><h3>From pixels to a test</h3><div class="tabs"></div><p></p></div>':''}${s.url?`<a class="source" href="${s.url}">View code on GitHub ${icon('up')}</a>`:''}</div>
+ <h3>My contribution</h3><p>${s.role}</p>${s.award?`<div class="award">${s.award}</div>`:''}
+ ${skillRow(k,'detail')}${demoLink(k,true)}${k==='km'?'<div class="pipeline"><h3>From pixels to a test</h3><div class="tabs"></div><p></p></div>':''}${s.url?`<a class="source" href="${s.url}">View code on GitHub ${icon('up')}</a>`:''}</div>
  <section class="lab"><div class="labtitle"><h2>${s.lab}</h2><div class="meta">${s.caption}</div></div><div class="figure" data-chart="${k}"></div></section></div>
  ${workflow(k)}
  ${(k==='km'||k==='nlp')?'<div id="experiments" class="detail-demo"></div>':''}
@@ -58,11 +42,6 @@ function project(k){
 function start(){
  $('#app').innerHTML=head+(id?project(id):overview())+foot;
  initPlates();initSkills();
- if($('.demoJump'))$('.demoJump').onclick=()=>{
-  $('.fieldtabs button[data-field="ai"]').click();
-  $('#experiments').scrollIntoView();
-  $('#experiments button').focus({preventScroll:true})
- };
  if($('.detail-demo'))mountExperiment($('.detail-demo'),[id]);
  const locate=$('.locate');
  if(locate)locate.onclick=()=>{
@@ -82,18 +61,12 @@ function start(){
    },0)
   }
  if(!id){
-  initFinder();
-  $$('article details').forEach(d=>d.ontoggle=()=>{
-   const chart=$('.figure',d);
-   if(d.open&&!chart.hasChildNodes())charts[d.closest('article').dataset.key](chart,true)
-  });
+  initSurface();
   function active(){
-   const cur=scrollY+145;
-   const idx=cur>=$("#expertise").offsetTop?2:cur>=$("#research").offsetTop?1:0;
-   $$('nav a').forEach((a,i)=>a.classList.toggle('active',idx==i))
+   const region=scrollY+innerHeight>=document.documentElement.scrollHeight-3?'contact':scrollY+145>=$('#research').offsetTop?'research':'about';
+   $$('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+region))
   }
   window.addEventListener('scroll',active,{passive:true});active();
  }
  if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'}))
 }
-start();

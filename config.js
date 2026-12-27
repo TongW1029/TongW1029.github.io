@@ -1,76 +1,69 @@
 window.PORTFOLIO = {
   "profiles": {
     "default": {
-      "intro": "Tong Wu combines biostatistics, machine learning, and AI development to address clinical research questions across oncology, chronic disease management, and real-world evidence.\n\nAt Weill Cornell Medicine, Tong led a two-person research team in collaboration with Virta Health to study kidney function over two years in 1,318 adults with type 2 diabetes and chronic kidney disease. Other work includes developing an LLM-powered tool to extract survival data from published curves, building and validating clinical prediction models on simulated data, and applying survival and mediation methods to investigate disease outcomes.\n\nExperience spans the research lifecycle, from cohort design and data preparation to statistical modeling, reproducible analysis, scientific visualization, and manuscript development.",
-      "expertise": [
-        "ai",
-        "bio",
-        "data"
-      ],
+      "intro": "My research interests lie at the intersection of biostatistics, digital health, and machine learning, with a focus on understanding disease progression and improving clinical decision-making.\n\nAt Weill Cornell Medicine, I led an award-winning project with Virta Health analyzing longitudinal kidney outcomes in 1,318 adults with diabetes and chronic kidney disease. I also work on clinical prediction and AI-assisted analysis of medical research.",
       "order": [
-        "km",
         "virta",
         "covid",
         "mediation",
         "thyroid",
+        "km",
         "glottic",
         "nlp"
       ],
-      "cv": ""
+      "primary": "bio"
     },
-    "ai": {
-      "intro": "Can a model read a survival plot accurately enough to support a statistical comparison? A research prototype pairs multimodal extraction with human review, making each proposed event time traceable to a curve.\n\nRelated work examines clinical prediction under sparse monitoring, with particular attention to calibration and the value of additional measurements.",
-      "expertise": [
-        "ai",
-        "data",
-        "bio"
-      ],
+    "digital-health": {
+      "intro": "My research interests lie at the intersection of biostatistics, digital health, and machine learning, with a focus on understanding disease progression and improving clinical decision-making.\n\nAt Weill Cornell Medicine, I led an award-winning project with Virta Health analyzing longitudinal kidney outcomes in 1,318 adults with diabetes and chronic kidney disease. I also work on clinical prediction and AI-assisted analysis of medical research.",
       "order": [
-        "km",
-        "covid",
-        "nlp",
         "virta",
-        "glottic",
+        "covid",
+        "mediation",
+        "km",
         "thyroid",
+        "glottic",
+        "nlp"
+      ],
+      "primary": "bio"
+    },
+    "ml": {
+      "intro": "My research interests lie at the intersection of biostatistics, digital health, and machine learning, with a focus on understanding disease progression and improving clinical decision-making.\n\nAt Weill Cornell Medicine, I led an award-winning project with Virta Health analyzing longitudinal kidney outcomes in 1,318 adults with diabetes and chronic kidney disease. I also work on clinical prediction and AI-assisted analysis of medical research.",
+      "order": [
+        "covid",
+        "virta",
+        "km",
+        "nlp",
+        "thyroid",
+        "glottic",
         "mediation"
       ],
-      "cv": ""
+      "primary": "ml"
     },
-    "biostatistics": {
-      "intro": "A single hazard ratio or annual slope can hide how an association changes over time. Research in oncology and digital diabetes care examines that problem through survival analysis, longitudinal models, and sensitivity checks.\n\nA complementary line of work explores how multimodal models can make published survival figures easier to analyze.",
-      "expertise": [
-        "bio",
-        "data",
-        "ai"
-      ],
+    "biostats": {
+      "intro": "My research interests lie at the intersection of biostatistics, digital health, and machine learning, with a focus on understanding disease progression and improving clinical decision-making.\n\nAt Weill Cornell Medicine, I led an award-winning project with Virta Health analyzing longitudinal kidney outcomes in 1,318 adults with diabetes and chronic kidney disease. I also work on clinical prediction and AI-assisted analysis of medical research.",
       "order": [
         "virta",
-        "glottic",
-        "thyroid",
         "mediation",
-        "km",
-        "covid",
-        "nlp"
-      ],
-      "cv": ""
-    },
-    "clinical": {
-      "intro": "Clinical measurements arrive at irregular intervals, and a missing reading carries different information from a measured zero. In a collaboration with Virta Health, that distinction shaped how early ketone exposure was defined for 1,323 adults.\n\nRelated work examines how record linkage, measurement timing, and missing data affect clinical prediction and longitudinal analyses.",
-      "expertise": [
-        "data",
-        "bio",
-        "ai"
-      ],
-      "order": [
-        "virta",
-        "covid",
-        "mediation",
-        "thyroid",
         "glottic",
+        "covid",
+        "thyroid",
         "km",
         "nlp"
       ],
-      "cv": ""
+      "primary": "bio"
+    },
+    "oncology": {
+      "intro": "My research interests lie at the intersection of biostatistics, digital health, and machine learning, with a focus on understanding disease progression and improving clinical decision-making.\n\nAt Weill Cornell Medicine, I led an award-winning project with Virta Health analyzing longitudinal kidney outcomes in 1,318 adults with diabetes and chronic kidney disease. I also work on clinical prediction and AI-assisted analysis of medical research.",
+      "order": [
+        "thyroid",
+        "glottic",
+        "virta",
+        "km",
+        "mediation",
+        "covid",
+        "nlp"
+      ],
+      "primary": "bio"
     }
   },
   "projects": {
@@ -120,5 +113,9 @@ window.PORTFOLIO = {
         "ai"
       ]
     }
+  },
+  "cvs": {
+    "ml": "Tong-Wu-ML.pdf",
+    "bio": "Tong-Wu-Biostatistics.pdf"
   }
 };

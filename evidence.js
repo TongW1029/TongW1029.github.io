@@ -1,10 +1,3 @@
-/* Research areas come from the editable profile. Each skill has its own evidence. */
-function studyLine(k,selected){
- const study=studies[k],tags=config.projects[k].tags;
- const area=tags.includes(selected)?selected:profile.expertise.find(t=>tags.includes(t));
- const short={ai:'ML & AI',bio:'Biostatistics',data:'Clinical data'}[area];
- return `<span class="full-line"><b>${skills[area][0]}</b><span>${study.type}</span></span><span class="compact-line" title="${esc(skills[area][0]+' · '+study.type)}"><b>${short}</b><span>${study.compact}</span></span><span class="tiny-line"><b>${short}</b><span>${study.tiny}</span></span>`
-}
 function skillRow(k,position){
  const uid=position+'-'+k;
  return `<div class="skillset" data-study="${k}"><div class="skillstrip" role="group" aria-label="Skills used in ${studies[k].short}">
