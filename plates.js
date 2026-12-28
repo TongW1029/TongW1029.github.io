@@ -11,7 +11,7 @@ const routes={
  ['Test sensitivity','869 with ≥90 days','Requiring at least 90 days of BHB readings reduced the adjusted sample to 869. The estimated annual slope was 3.52 mL/min/1.73 m², compared with 3.38 in the main model.','slope']],
  covid:[
  ['Link records','708,106 source rows','A left join preserved all 1,345 simulated baseline records after aggregation. Checks verified unique identifiers in the baseline and combined tables, unchanged row order, and disjoint evaluation sets.','covid'],
- ['Define features','32 added variables','Five vital signs contributed six summaries each. Two additional variables captured the shares of readings with low oxygen saturation or rapid breathing. Each window began with the first recorded measurement. Admission and outcome times were unavailable.','features'],
+ ['Define features','32 added variables','Five vital signs contributed six summaries each. Two additional variables captured the shares of readings with low oxygen saturation or rapid breathing. Each window began with the first recorded measurement.','features'],
  ['Separate patients','807 / 269 / 269','Stratified sampling separated training, validation, and test patients. Median imputation used only the corresponding training or development sample.','split'],
  ['Assess probabilities','129 test events','The held-out evaluation compares the Brier score, ranking, and calibration. Paired resampling keeps both predictions for each patient together so uncertainty reflects their dependence.','cal']],
  mediation:[
@@ -21,9 +21,9 @@ const routes={
  ['Quantify uncertainty','1,995 successful fits','Each bootstrap draw resampled workers once and used the same draw for the mediator and outcome models. Five adjusted fits failed out of 2,000 attempts.','indirect']],
  thyroid:[
  ['Profile cells','13 specimens','Seven tumor and six adjacent specimens contributed 111,952 cells after quality control. The team annotated seven cell populations, including fibroblasts and malignant cells.','thyroid'],
- ['Identify signals','GAS6 and AXL','CellPhoneDB analysis highlighted candidate ligand–receptor interactions. Expression in neighboring cell populations supports a hypothesis about communication.','scope'],
- ['Compare tissues','564 TCGA samples','A separate dataset supplied 505 tumor and 59 normal samples for tissue-level differential expression analysis. Its denominator is tissue specimens, not individual cells.','tissue'],
- ['Relate to survival','8 candidate genes','The team divided expression at each gene’s median and compared survival with log-rank tests. The exploratory AXL association requires validation in independent samples.','genes']],
+ ['Identify signals','GAS6 and AXL','CellPhoneDB identified GAS6 in fibroblasts and its receptor AXL in malignant cells as a candidate signaling pair. Expression alone cannot establish that signaling occurred.','scope'],
+ ['Compare tissues','564 TCGA samples','The team compared 505 tumors with 59 normal samples in TCGA. Eight genes, including GAS6 and AXL, appeared both in the cell communication analysis and among genes with higher expression in tumors.','tissue'],
+ ['Relate to survival','8 candidate genes','For each of the eight genes, a log-rank test compared survival above and below the median expression level. Higher AXL expression was associated with poorer overall survival. An independent cohort would help assess whether the association replicates.','genes']],
  glottic:[
  ['Define survival','4,422 records','Follow-up runs from diagnosis to death or last contact. Both cancer and other causes of death count as events in the overall survival endpoint.','glottic'],
  ['Handle missingness','4,285 complete cases','The fitted model excluded 137 incomplete records. Its 619 deaths provide the event information for estimating hazard ratios.','complete'],

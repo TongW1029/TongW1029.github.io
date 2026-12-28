@@ -6,7 +6,7 @@ const skills = {
 const studies = {
  km:{
  slug:"survival-curves",title:"LLM-Assisted Reconstruction of Kaplan–Meier Survival Curves",short:"Survival curve extraction",
- type:"Weill Cornell Medicine · Methods prototype",date:"Spring 2026",field:"Survival analysis",
+ type:"Weill Cornell Medicine, Cornell University · Methods prototype",date:"Spring 2026",field:"Survival analysis",
  compact:"WCM · Methods prototype",tiny:"WCM · Prototype",
  skills:{
   "Python": "A Python service parses model responses, validates time and event fields, and recomputes survival estimates after edits.",
@@ -35,7 +35,7 @@ const studies = {
  skills:{
   "R": "The R workflow turns daily ketone readings into exposure measures and fits longitudinal models for repeated kidney measurements.",
   "Cohort design": "Eligibility combines type 2 diabetes, stage 3a–4 chronic kidney disease, and a baseline eGFR measurement. The time window for ketones starts at the first recorded reading.",
-  "Mixed-effects models": "Random-intercept models in lme4 account for repeated observations. Numeric and categorical time distinguish the annual slope from changes at each visit.",
+  "Linear mixed-effects models": "Random-intercept models in lme4 account for repeated observations. Numeric and categorical time distinguish the annual slope from changes at each visit.",
   "Sensitivity analysis": "Comparing annual slopes under different recording requirements shows how the estimates change as the available sample shrinks.",
   "Project management": "Coordinated project milestones with Virta Health collaborators, documented meetings, and combined both analysts’ results for the report and presentation."
 },
@@ -45,7 +45,7 @@ const studies = {
  data:"The Virta Health study used de-identified routine-care data from adults with type 2 diabetes and stage 3a–4 chronic kidney disease. The fully adjusted model used 2,872 estimated glomerular filtration rate (eGFR) measurements from 1,318 adults.",
  method:"Separate random-intercept models represented time as a continuous variable or as visit categories. Both adjusted for age, BMI, gender, HbA1c, CKD group, and five baseline medication indicators. Separate paired-change regressions related early beta-hydroxybutyrate (BHB) exposure to eGFR change at each follow-up.",
  build:"The 180-day window starts at the first BHB reading. Measured zeros count as observations, while days without a reading stay out of the denominator. Residual checks and sensitivity analyses addressed model fit and variation in recording frequency.",
- role:"I managed the project with Virta Health clinicians and researchers, led cohort construction and exposure definition, fitted the models in R, and integrated both analysts’ findings for the final report and presentation.",
+ role:"I led a two-person team working with Virta Health clinicians and researchers. I defined the cohort, constructed ketone exposure measures from irregular home readings and fitted linear mixed-effects models in R. I tested how monitoring frequency affected the estimates and combined both analysts’ findings in the final report and presentation.",
  award:"Virta Health · Best Capstone Presentation Award — Gold",
  finding:"The adjusted annual slope was +3.38 mL/min/1.73 m² (95% CI 2.96 to 3.81). The visit model estimated a rise of 6.60 in year one and a change of −0.79 in year two. The second interval included zero.",
  limit:"There was no untreated comparison group. Recording frequency and follow-up may reflect health status. Only 264 participants had paired baseline and two-year urine albumin-to-creatinine ratios.",
@@ -53,8 +53,8 @@ const studies = {
  lab:"Follow the cohort through two years",caption:"Capstone · Aggregate estimates",source:"Final capstone report, Figure 2, Tables 2 and 3B, Supplement S1. Partner data and internal materials are restricted."
  },
  covid:{
- slug:"covid-risk",title:"Machine Learning for Early Risk Prediction in Hospitalized COVID-19 Patients",short:"COVID-19 risk prediction",type:"Weill Cornell Medicine · Prediction study",date:"Fall 2026",field:"Clinical machine learning",
- compact:"WCM · Prediction study",tiny:"WCM · Prediction",
+ slug:"covid-risk",title:"Machine Learning for Clinical Risk Prediction in COVID-19",short:"COVID-19 risk prediction",type:"Weill Cornell Medicine, Cornell University · Retrospective classification",date:"Fall 2026",field:"Retrospective classification · Simulated data",
+ compact:"WCM · Retrospective classification",tiny:"WCM · Classification",
  skills:{
   "R": "The analysis linked simulated admissions to time-stamped results and used the same patient splits for each model.",
   "Feature engineering": "Five vital signs contributed six summaries each. Two threshold-based features captured low oxygen saturation and rapid breathing.",
@@ -62,15 +62,15 @@ const studies = {
   "Random forests": "Validation error guided the number of candidate variables considered at each split in forests of 300 trees.",
   "Model validation": "A separate test set of 269 simulated admissions supported comparison of probability errors and discrimination after model selection."
 },
- summary:"Did the available vital signs improve estimates of intubation or death? Across 1,345 simulated hospitalizations, baseline logistic regression outperformed more complex alternatives on validation Brier score.",
+ summary:"I compared six models for classifying intubation or death in 1,345 simulated COVID-19 hospitalizations. In this retrospective analysis, baseline logistic regression had the lowest validation Brier score.",
  question:"Did the available vital signs improve estimates of intubation or death?",
  why:"A model can rank patients correctly and still overestimate absolute risk. The analysis compares both ranking and probability errors, paying particular attention to gaps in vital sign reporting.",
  data:"The simulated cohort contained 645 composite events among 1,345 admissions. Outcome-stratified sampling assigned 807 patients to training, 269 to validation, and 269 to testing. The test set contained 129 events.",
  method:"Logistic regression, classification trees, and 300-tree random forests each used two input sets. The first contained 25 baseline variables. The second added 32 vital sign features. Validation Brier score determined the preferred specification before refitting on the development set.",
  build:"The observation window started at each patient’s first recorded lab result or vital sign. The R pipeline removed duplicate rows, flagged impossible oxygen readings, and took the median of simultaneous readings. Imputation medians came from training data for validation and from the combined development set for testing.",
- role:"Linked the two simulated data sources, engineered the vital sign features, compared six model specifications, and prepared the analysis report.",
+ role:"I linked 708,106 laboratory and vital sign records to 1,345 simulated hospitalizations in R, engineered 32 features and compared six model specifications. I selected the model using the validation Brier score before evaluating it on the held-out test set.",
  finding:"Baseline logistic regression had the lowest validation error (0.1917). Its test Brier score was 0.1938 and its AUROC was 0.769. Adding vital signs raised its test error to 0.2059. Only about a quarter of the cohort had each vital sign.",
- limit:"Admission and event timestamps were unavailable. Some readings may have occurred after deterioration. A single split of simulated data cannot establish clinical usefulness.",
+ limit:"Admission and event times were unavailable. Some measurements may have followed intubation or clinical deterioration, so the analysis cannot establish how well the models would predict risk at admission. The results come from a single split of simulated data.",
  next:"Define a prediction time, exclude post-event observations, and evaluate discrimination and calibration on independent data.",
  lab:"Compare prediction models",caption:"Internal validation · Synthetic data",source:"Original prediction report, Table 1 and Figures 1–3. Follow-up analyses use the same split and recomputed logistic predictions."
  },
@@ -82,7 +82,7 @@ const studies = {
   "Mediation analysis": "The analysis paired a linear oxidative stress model with a logistic outcome model to estimate direct and indirect probability differences.",
   "Bootstrapping": "Each of 2,000 resamples used the same workers for both models. Intervals for the main adjusted analysis use 1,995 successful fits.",
   "Sensitivity analysis": "The extended adjustment set and the shift-by-oxidative-stress interaction tested dependence on modeling assumptions.",
-  "R Markdown": "The report documents coding decisions, fitted models, and resampling. The displayed estimates come from the Python analysis."
+  "Overlap assessment": "For 33 of 110 night workers, the oxidative stress index fell outside the range observed among day workers. Estimating the day-shift comparison for those values required extrapolation."
 },
  summary:"In 309 workers, the study examined whether oxidative stress could help explain differences in thyroid nodule grade between shifts. The manuscript is in preparation. Limited overlap between groups complicates that interpretation.",
  question:"How sensitive is the estimated indirect pathway to modeling choices?",
@@ -97,27 +97,29 @@ const studies = {
  lab:"Explore the proposed pathways",caption:"Observational study · Model-based differences",source:"November 5 analysis, Python mediation and sensitivity tables. Only group-level summaries are shown."
  },
  thyroid:{
- slug:"thyroid-genomics",title:"Single-Cell and Bulk Transcriptomic Analysis of GAS6–AXL Signaling in Thyroid Cancer",short:"Thyroid cancer genomics",type:"Cancer genomics · Research collaboration",date:"Feb 2023 – Oct 2024",field:"Cancer genomics",
- compact:"Cancer genomics · Collaboration",tiny:"Genomics · Collaboration",
+ slug:"thyroid-genomics",title:"Single-Cell and Bulk Transcriptomic Analysis of GAS6–AXL Signaling in Thyroid Cancer",short:"Thyroid cancer genomics",type:"Hangzhou First People’s Hospital · Westlake University",date:"Feb 2023 – Oct 2024",field:"Cancer genomics",
+ partner:"Affiliated Hangzhou First People’s Hospital, Westlake University School of Medicine",
+ affiliation:"Wenzhou University",authorship:"Third author",
+ compact:"Hangzhou First People’s Hospital · Westlake University",tiny:"Hangzhou First People’s Hospital",
  skills:{
-  "Transcriptomic analysis": "Contributed to the computational analysis and helped interpret findings across single-cell profiles and bulk tissue comparisons.",
-  "Survival interpretation": "Considered the association between AXL expression and overall survival in the context of an exploratory eight-gene screen.",
-  "Manuscript editing": "As third author, I helped interpret the computational results and revise the manuscript. The laboratory team analyzed the wet-lab data."
-},
- summary:"Single-cell and bulk tissue analyses identified GAS6–AXL signaling as a candidate pathway between fibroblasts and tumor cells. An exploratory survival analysis examined the clinical relevance of AXL expression.",
- question:"Which signals between fibroblasts and tumor cells merit further study?",
- why:"Bulk tissue measurements can obscure which cells produce a signal. The team paired single-cell analyses with tissue-level comparisons and exploratory survival analyses.",
- data:"The team examined seven tumor and six adjacent specimens in the single-cell analysis. A separate TCGA comparison included 505 tumor and 59 normal tissue samples.",
- method:"The team used Seurat for cell annotation, CellPhoneDB to explore ligand–receptor interactions, and DESeq2 for tissue-level expression analysis. Survival comparisons used median gene expression splits.",
- build:"The analysis moved from annotated cell types to candidate interactions. The team then screened eight genes using Kaplan–Meier curves and log-rank tests.",
- role:"As third author, I contributed to the computational analysis of transcriptomic data, helped interpret the findings and revised the manuscript. The laboratory team conducted the wet-lab experiments and analyzed those results.",
- finding:"Higher AXL expression was associated with poorer overall survival in the team’s exploratory analysis. The result motivates further study of the GAS6–AXL pathway.",
- limit:"A median split loses expression information. Screening several genes raises the risk of false positives. A survival association alone cannot establish a signaling mechanism.",
- next:"Test a prespecified model with continuous expression in an independent cohort and assess sensitivity to clinical covariates.",
- lab:"Trace the evidence across assays",caption:"Manuscript collaboration · Team analysis",source:"Collaborative manuscript, Figures 1–3 and S2. The manuscript and laboratory figures are not distributed here."
+  "Transcriptomic analysis": "I contributed to the computational analysis of papillary thyroid cancer. Single-cell profiles identified which cell types expressed each gene, while bulk RNA sequencing measured expression across whole tissue samples.",
+  "Survival analysis": "I helped interpret the survival findings. The team compared Kaplan–Meier curves for high and low expression of each of eight genes. With eight comparisons, the AXL result warrants independent validation.",
+  "Scientific writing": "As third author, I helped interpret the findings with collaborators and revised the manuscript. The laboratory team performed the experiments and analyzed the wet-lab data."
+ },
+ summary:"In collaboration with Affiliated Hangzhou First People’s Hospital, Westlake University School of Medicine, the study examined GAS6–AXL signaling in papillary thyroid cancer using single-cell profiles, bulk RNA sequencing and survival data.",
+ question:"How does AXL expression relate to survival in papillary thyroid cancer?",
+ why:"A tumor sample contains many cell types. The study used single-cell data to identify which cells expressed GAS6 and AXL, then examined whether the same genes showed higher expression in tumors and whether expression tracked with overall survival.",
+ data:"After quality control, 111,952 cells from seven tumors and six adjacent tissue specimens remained for analysis. A separate bulk RNA sequencing dataset from The Cancer Genome Atlas (TCGA) included 505 tumor and 59 normal tissue samples.",
+ method:"The team used Seurat to annotate seven cell populations and CellPhoneDB to identify candidate ligand–receptor pairs. We compared genes implicated in fibroblast–tumor cell communication with genes that DESeq2 identified as more highly expressed in tumors.",
+ build:"Eight genes appeared in both lists. For each gene, the team split patients at the median expression level, plotted Kaplan–Meier curves and used a log-rank test to compare overall survival.",
+ role:"As third author, I contributed to the computational analysis of gene expression data, helped interpret the single-cell and bulk RNA sequencing results alongside the survival findings, and revised the manuscript. The laboratory team conducted the experiments and analyzed the wet-lab data.",
+ finding:"The single-cell data suggested that fibroblasts expressing GAS6 could signal to tumor cells expressing AXL. Both genes showed higher expression in tumor tissue than in normal tissue. Patients with higher AXL expression had poorer overall survival in the exploratory analysis.",
+ limit:"Dichotomizing expression at the median loses information. Testing eight genes increases the chance of a false positive. The survival comparison alone cannot establish whether AXL adds prognostic information beyond clinical factors.",
+ next:"Evaluate AXL as a continuous predictor alongside age and tumor stage, then test its prognostic value in an independent cohort.",
+ lab:"From gene expression to survival",caption:"Papillary thyroid cancer · Study results",source:"Collaborative manuscript, Figures 1–3 and Supplementary Figure 2. Only aggregate findings are shown."
  },
  glottic:{
- slug:"glottic-survival",title:"Survival and Prognostic Modeling in Glottic Cancer",short:"Glottic cancer survival",type:"Weill Cornell Medicine · Oncology analysis",date:"2026",field:"Survival analysis",
+ slug:"glottic-survival",title:"Survival and Prognostic Modeling in Glottic Cancer",short:"Glottic cancer survival",type:"Weill Cornell Medicine, Cornell University · Oncology analysis",date:"2026",field:"Survival analysis",
  compact:"WCM · Oncology analysis",tiny:"WCM · Oncology",
  skills:{
   "R": "The survival package handles follow-up in months, counts deaths from any cause as events, and treats last contact as censoring.",

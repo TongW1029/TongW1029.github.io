@@ -25,15 +25,15 @@ function project(k){
  if(!order.includes(k))return `<main id="main" class="wrap"><h1>Study unavailable</h1><p><a href="${home}">View research</a></p></main>`;
  const s=studies[k],next=order[(order.indexOf(k)+1)%order.length];
  return `<main id="main" class="wrap detail"><a class="crumb" href="${home}#selected">← &nbsp; All research</a>
- <div class="studytitle"><div><div class="studyline">${byline(k)}</div><h1>${s.title}</h1>
- <div class="meta">${s.field}</div></div></div>
+ <div class="studytitle"><div><div class="studyline">${byline(k)}</div><h1>${projectTitle(s)}</h1>
+ <div class="meta">${s.affiliation?esc([s.authorship,s.affiliation].join(' · '))+' · <span class="keep-word">'+esc(s.date)+'</span>':s.field}</div></div></div>
  <div class="layout"><div class="narrative"><h2>${s.question}</h2><p>${s.why}</p>
  <h3>My contribution</h3><p>${s.role}</p>${s.award?`<div class="award">${s.award}</div>`:''}
  ${skillRow(k,'detail')}${demoLink(k,true)}${k==='km'?'<div class="pipeline"><h3>From pixels to a test</h3><div class="tabs"></div><p></p></div>':''}${s.url?`<a class="source" href="${s.url}">View code on GitHub ${icon('up')}</a>`:''}</div>
  <section class="lab"><div class="labtitle"><h2>${s.lab}</h2><div class="meta">${s.caption}</div></div><div class="figure" data-chart="${k}"></div></section></div>
  ${workflow(k)}
  ${(k==='km'||k==='nlp')?'<div id="experiments" class="detail-demo"></div>':''}
- <div class="bodytext"><section><div class="kicker">Study design</div><h2>Data and methods</h2><p>${s.data}</p><p>${s.method}</p><h3>Technical implementation</h3><p>${s.build}</p></section>
+ <div class="bodytext"><section><div class="kicker">Study design</div><h2>Data and methods</h2><p>${s.data}</p><p>${s.method}</p><h3>${k==='thyroid'?'Survival analysis':'Technical implementation'}</h3><p>${s.build}</p></section>
  <section><div class="kicker">Interpretation</div><h2>Key findings</h2><p>${s.finding}</p><h3>Limitations</h3><p>${s.limit}</p><h3>Next steps</h3><p>${s.next}</p></section></div>
  ${extension(k)}
  <div class="materials"><h3>Research materials</h3><p>${s.source}${s.url?` · <a class="source" href="${s.url}">Source code ${icon('up')}</a>`:''}</p></div>

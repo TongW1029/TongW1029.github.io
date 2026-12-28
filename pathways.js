@@ -29,9 +29,9 @@ function thyroid(el){
  el.innerHTML='<div class="tabs"></div><div class="panel"></div>';
  tabs($('.tabs',el),['Single-cell','Bulk tissue','Survival'],i=>{
   $('.panel',el).innerHTML=[
-   `<h3>13 tissue specimens</h3>${bars([['Tumor',7],['Adjacent',6]],13)}<p>After quality control, the team retained 111,952 cells across seven annotated populations, including fibroblasts and malignant cells.</p>`,
-   `<h3>564 TCGA samples</h3>${bars([['Tumor',505],['Normal',59]],564)}<p>The tissue-level comparison provided a separate check on expression patterns. Cell counts and tissue counts have different denominators.</p>`,
-   `<h3>Exploratory screen</h3><div class="inset">${miniFigure('genes')}<span>Eight candidates<br>Median expression split<br>Log-rank test per gene</span></div><p>Higher AXL expression tracked with poorer overall survival. This was an exploratory signal across multiple comparisons.</p>`
+   `<h3>13 tissue specimens</h3>${bars([['Tumor',7],['Adjacent',6]],13)}<p>After quality control, 111,952 cells remained across seven cell types. GAS6 expression in fibroblasts and AXL expression in malignant cells suggested a potential interaction.</p>`,
+   `<h3>564 TCGA samples</h3>${bars([['Tumor',505],['Normal',59]],564)}<p>Eight genes implicated in cell communication also showed higher expression in tumors than in normal tissue. These included both GAS6 and AXL.</p>`,
+   `<h3>Exploratory screen</h3><div class="inset">${miniFigure('genes')}<span>Eight candidates<br>Median expression split<br>Log-rank test per gene</span></div><p>The group with higher AXL expression had poorer overall survival. This comparison was one of eight exploratory tests.</p>`
   ][i]
  })
 }

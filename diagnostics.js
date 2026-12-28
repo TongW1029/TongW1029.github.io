@@ -20,7 +20,7 @@ function cohortFigure(){
 }
 function vitalFigure(){
  return `<h3>Which vital signs were available?</h3>
- <p class="note">Share of 1,345 simulated hospitalizations with a usable reading in the feature window. Each window began at the first recorded measurement. Admission and event times were unavailable.</p>
+ <p class="note">Share of 1,345 simulated hospitalizations with a usable reading in the feature window. Each window began at the first recorded measurement.</p>
  ${bars(followup.coverage.map(({vital,n})=>[({dbp:'Diastolic BP',hr:'Heart rate',rr:'Respiratory rate',sbp:'Systolic BP',spo2:'Oxygen saturation'})[vital],100*n/1345]),100,1)}
  <div class="formula"><span><b>5 × 6</b>Vital summaries</span>+<span><b>2</b>Threshold shares</span>=<span><b>32</b>Features</span></div>
  <p class="note">Each vital contributed availability, mean, minimum, maximum, standard deviation, and change. Two shares captured oxygen saturation below 90% and respiratory rates of at least 30 per minute.</p>`;
