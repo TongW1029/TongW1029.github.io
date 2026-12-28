@@ -106,3 +106,38 @@ footer .address{font-size:19px;margin-bottom:10px;display:inline-block}
 .prize{white-space:nowrap}
 @media(min-width:1100px){.hero .wrap{padding:25px 0 27px}.hero .bio p{font-size:16px;line-height:1.53;max-width:610px}.hero .wrap{grid-template-columns:55fr 45fr}.bio .medal{margin-top:11px}}
 
+
+/* Compact training note, expanded by default for the ML introduction. */
+.torch-note{border-top:1px solid var(--line);padding:0}
+.torch-note summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:9px 20px;padding:17px 0;color:var(--ink);font-size:16px;line-height:1.45}
+.torch-note summary::-webkit-details-marker{display:none}
+.torch-note summary strong{color:var(--teal);font-weight:650}
+.torch-note summary span+span{color:var(--muted);font-size:14px}
+.torch-note summary:after{content:"+";margin-left:auto;color:var(--teal);font-size:22px;line-height:1}
+.torch-note[open] summary:after{content:"−"}
+.torch-content{display:grid;grid-template-columns:0.95fr 1.05fr;gap:6%;padding:6px 0 28px}
+.torch-content h3{font:400 25px/1.21 var(--serif)}
+.torch-content p,.torch-content figcaption{font-size:15px;line-height:1.55;margin:9px 0 0}
+.torch-content p:last-child{font-size:14px;color:var(--teal)}
+.torch-content figure{margin:0}
+.torch-matrix{display:grid;grid-template-columns:1.22fr 1fr .95fr 1fr;align-items:stretch;gap:4px;font-variant-numeric:tabular-nums;font-size:14px}
+.torch-matrix>*{display:grid;align-items:center;text-align:center;padding:6px 0}
+.torch-matrix>*:nth-child(4n+1){text-align:left}
+.torch-matrix small{font-size:13px;line-height:1.24;color:var(--muted)}
+.torch-matrix b{background:#dceee8;color:#115f59;font-weight:600}
+.torch-matrix .fixed{background:#e9ecef;color:#43546a}
+.studytitle h1,.study-label h3{overflow-wrap:anywhere;hyphens:manual}
+@media(max-width:840px){
+ .torch-content{grid-template-columns:1fr;gap:16px}
+ .torch-note summary{display:grid;grid-template-columns:1fr auto;gap:3px 9px}
+ .torch-note summary span+span{grid-column:1;font-size:13px}
+ .torch-note summary:after{grid-column:2;grid-row:1/3;align-self:center}
+}
+@media(max-width:460px){
+ .torch-matrix,.torch-matrix small{font-size:12px}
+ .collection .papers .highlight .study-head{display:block}
+ .collection .papers .highlight .cover{float:right;width:25%;margin:4px 0 8px 10px}
+ .collection .papers .highlight .study-head:after{display:block;content:"";clear:both}
+}
+
+.keep-word{white-space:nowrap}

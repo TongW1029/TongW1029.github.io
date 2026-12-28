@@ -129,7 +129,7 @@ function bars(rows,max,digits=0){
 function covid(el,mini){
  el.innerHTML='<div class="tabs"></div><div class="panel"></div>';
  const p=$('.panel',el);
- tabs($('.tabs',el),['Models','ROC','Precision–recall','Importance','Timeline','Calibration'],i=>{
+ tabs($('.tabs',el),['Models','ROC','Precision–recall','Importance','Vital signs','Calibration'],i=>{
  if(i===0){
   p.innerHTML=`<h3>Held-out model comparison</h3><label>Metric <select><option>Test Brier ↓</option><option>Test AUROC ↑</option><option>Validation Brier ↓</option></select></label><div class="output"></div><p class="note">Final report · 269 simulated cases per split. Lower Brier means smaller probability errors. The forest scores varied on rerun.</p>`;
   const s=$('select',p);

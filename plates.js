@@ -11,7 +11,7 @@ const routes={
  ['Test sensitivity','869 with ≥90 days','Requiring at least 90 days of BHB readings reduced the adjusted sample to 869. The estimated annual slope was 3.52 mL/min/1.73 m², compared with 3.38 in the main model.','slope']],
  covid:[
  ['Link records','708,106 source rows','A left join preserved all 1,345 simulated baseline records after aggregation. Checks verified unique identifiers in the baseline and combined tables, unchanged row order, and disjoint evaluation sets.','covid'],
- ['Define features','32 added variables','Five vital signs contributed six summaries each. Two additional variables captured the shares of readings with low oxygen saturation or rapid breathing. Admission and outcome times were unavailable.','window'],
+ ['Define features','32 added variables','Five vital signs contributed six summaries each. Two additional variables captured the shares of readings with low oxygen saturation or rapid breathing. Each window began with the first recorded measurement. Admission and outcome times were unavailable.','features'],
  ['Separate patients','807 / 269 / 269','Stratified sampling separated training, validation, and test patients. Median imputation used only the corresponding training or development sample.','split'],
  ['Assess probabilities','129 test events','The held-out evaluation compares the Brier score, ranking, and calibration. Paired resampling keeps both predictions for each patient together so uncertainty reflects their dependence.','cal']],
  mediation:[
@@ -58,8 +58,10 @@ function miniFigure(kind){
   const x=n=>14+152*(n-left)/(right-left);
   g=v.map(([pt,l,h],i)=>{const y=(i+1)*106/(v.length+1);return path(`M${x(l)} ${y}H${x(h)}`,i%2?ink:teal,2.5)+dot(x(pt),y,5,i%2?ink:teal)}).join('');
  }else if(kind==='window'){
-  const end=id==='virta'?179:24;
-  g=path('M16 46H164',ink,1)+path('M16 46H164',teal,6,'stroke-dasharray="2 4"')+dot(16,46,6)+dot(164,46,6,gold)+t(20,72,0)+t(155,72,end)+t(90,28,end===24?'Hours':'Days',14)
+  const end=179;
+  g=path('M16 46H164',ink,1)+path('M16 46H164',teal,6,'stroke-dasharray="2 4"')+dot(16,46,6)+dot(164,46,6,gold)+t(20,72,0)+t(155,72,end)+t(90,28,'Days',14)
+ }else if(kind==='features'){
+  g=Array.from({length:30},(_,i)=>dot(33+19*(i%6),14+13*Math.floor(i/6),3.6,teal)).join('')+dot(152,33,5,gold)+dot(152,47,5,gold)+t(90,94,'5 × 6 + 2 features',13)
  }else if(kind==='visit'){
   g=path('M20 81H160',ink,1)+path('M20 81L90 20L160 27',teal,2.5)+dot(20,81)+dot(90,20)+dot(160,27)+t(90,98,'Years 0, 1, 2')
  }else if(kind==='cal'){

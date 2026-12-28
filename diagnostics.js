@@ -19,9 +19,8 @@ function cohortFigure(){
  <div class="branch"><div><b>1,318</b>Overall model<small>Complete covariates<br>2,872 eGFR measures</small></div><div><b>1,323</b>BHB cohort<small>At least one reading<br>180-day window</small></div></div></div><p class="note">The overall model did not require a BHB reading. The paired exposure analyses included 921 participants at year one and 633 at year two.</p>`
 }
 function vitalFigure(){
- return `<h3>First recorded observation to hour 24</h3>
- <div class="clockline"><strong>0 h</strong><i></i><strong>24 h</strong></div>
- <p class="note">Share of 1,345 simulated admissions with a usable reading before hour 24. Actual admission and event times were unavailable.</p>
+ return `<h3>Which vital signs were available?</h3>
+ <p class="note">Share of 1,345 simulated hospitalizations with a usable reading in the feature window. Each window began at the first recorded measurement. Admission and event times were unavailable.</p>
  ${bars(followup.coverage.map(({vital,n})=>[({dbp:'Diastolic BP',hr:'Heart rate',rr:'Respiratory rate',sbp:'Systolic BP',spo2:'Oxygen saturation'})[vital],100*n/1345]),100,1)}
  <div class="formula"><span><b>5 × 6</b>Vital summaries</span>+<span><b>2</b>Threshold shares</span>=<span><b>32</b>Features</span></div>
  <p class="note">Each vital contributed availability, mean, minimum, maximum, standard deviation, and change. Two shares captured oxygen saturation below 90% and respiratory rates of at least 30 per minute.</p>`;

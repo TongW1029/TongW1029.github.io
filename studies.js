@@ -1,11 +1,11 @@
 const skills = {
- ai:["Machine Learning & AI","Multimodal LLM extraction, human review, and clinical prediction models.","Python · R · Transformers"],
+ ai:["Machine Learning & AI","DenseNet121 transfer learning, multimodal figure extraction and clinical risk modeling.","Python · PyTorch · R · Transformers"],
  bio:["Biostatistics & Clinical Research","Survival analysis, longitudinal models, and causal mediation in observational research.","R · SAS · statsmodels"],
  data:["Clinical Data Analytics","Cohort construction, record linkage, and quality checks for incomplete follow-up.","SQL · pandas · R Markdown"]
 };
 const studies = {
  km:{
- slug:"survival-curves",title:"LLM-Assisted Survival Curve Extraction",short:"Survival curve extraction",
+ slug:"survival-curves",title:"LLM-Assisted Reconstruction of Kaplan–Meier Survival Curves",short:"Survival curve extraction",
  type:"Weill Cornell Medicine · Methods prototype",date:"Spring 2026",field:"Survival analysis",
  compact:"WCM · Methods prototype",tiny:"WCM · Prototype",
  skills:{
@@ -18,7 +18,7 @@ const studies = {
  summary:"A multimodal model estimates event and censoring times from Kaplan–Meier plots. Researchers can inspect each estimate and see how a correction changes the survival curves and log-rank test.",
  question:"How much information can a model recover from a published survival plot?",
  why:"A paper may show a Kaplan–Meier curve without providing event times. A step down suggests an event, while a tick usually marks censoring. Misreading one mark can change the risk set for every later comparison.",
- data:"The input is an image of a two-group survival plot. This walkthrough uses a synthetic example with eight observations per group and a deliberately introduced reading error.",
+ data:"The Python prototype takes a two-group survival plot as input. This browser demo runs entirely on synthetic records without an API key. This walkthrough uses a synthetic example with eight observations per group and a deliberately introduced reading error.",
  method:"The prompt directs the model to read axis units, group labels, step changes, censoring marks, and any numbers at risk. A strict JSON schema keeps the two groups separate and pairs each estimated time with a binary event indicator.",
  build:"The Python app parses the response, flags invalid records, and accepts edits before rebuilding the two step functions. At each event time it compares observed and expected counts and sums the variance for a two-sided log-rank test.",
  role:"Designed the multimodal extraction prompt and JSON schema. Built the Python service and browser interface, including record editing, curve reconstruction, and log-rank calculations.",
@@ -29,7 +29,7 @@ const studies = {
  url:"https://github.com/TongW1029/Kaplan-Meier-Curve-LLM-extraction-Log-rank-Analysis"
  },
  virta:{
- slug:"kidney-outcomes",title:"Kidney Outcomes in Digital Diabetes Care",short:"Kidney outcomes",field:"Real-world evidence",
+ slug:"kidney-outcomes",title:"Longitudinal Analysis of Kidney Outcomes in Digital Diabetes Care",short:"Kidney outcomes",field:"Real-world evidence",
  type:"Virta Health · Digital health capstone",date:"May – Oct 2026",
  compact:"Virta Health · Capstone",tiny:"Virta Health",
  skills:{
@@ -53,7 +53,7 @@ const studies = {
  lab:"Follow the cohort through two years",caption:"Capstone · Aggregate estimates",source:"Final capstone report, Figure 2, Tables 2 and 3B, Supplement S1. Partner data and internal materials are restricted."
  },
  covid:{
- slug:"covid-risk",title:"Early Prediction of Clinical Deterioration",short:"COVID-19 risk prediction",type:"Weill Cornell Medicine · Prediction study",date:"Fall 2026",field:"Clinical machine learning",
+ slug:"covid-risk",title:"Machine Learning for Early Risk Prediction in Hospitalized COVID-19 Patients",short:"COVID-19 risk prediction",type:"Weill Cornell Medicine · Prediction study",date:"Fall 2026",field:"Clinical machine learning",
  compact:"WCM · Prediction study",tiny:"WCM · Prediction",
  skills:{
   "R": "The analysis linked simulated admissions to time-stamped results and used the same patient splits for each model.",
@@ -62,20 +62,20 @@ const studies = {
   "Random forests": "Validation error guided the number of candidate variables considered at each split in forests of 300 trees.",
   "Model validation": "A separate test set of 269 simulated admissions supported comparison of probability errors and discrimination after model selection."
 },
- summary:"Do early vital signs improve predictions of intubation or death? Across 1,345 simulated hospitalizations, baseline logistic regression outperformed more complex alternatives on validation Brier score.",
- question:"Do early vital signs improve predictions of intubation or death?",
- why:"A model can rank patients correctly and still overestimate absolute risk. The analysis compares both ranking and probability errors, paying particular attention to the sparse timing of early vital signs.",
+ summary:"Did the available vital signs improve estimates of intubation or death? Across 1,345 simulated hospitalizations, baseline logistic regression outperformed more complex alternatives on validation Brier score.",
+ question:"Did the available vital signs improve estimates of intubation or death?",
+ why:"A model can rank patients correctly and still overestimate absolute risk. The analysis compares both ranking and probability errors, paying particular attention to gaps in vital sign reporting.",
  data:"The simulated cohort contained 645 composite events among 1,345 admissions. Outcome-stratified sampling assigned 807 patients to training, 269 to validation, and 269 to testing. The test set contained 129 events.",
  method:"Logistic regression, classification trees, and 300-tree random forests each used two input sets. The first contained 25 baseline variables. The second added 32 vital sign features. Validation Brier score determined the preferred specification before refitting on the development set.",
- build:"The R pipeline removed duplicate rows, flagged impossible oxygen readings, and took the median of simultaneous readings. Imputation medians came from training data for validation and from the combined development set for testing.",
+ build:"The observation window started at each patient’s first recorded lab result or vital sign. The R pipeline removed duplicate rows, flagged impossible oxygen readings, and took the median of simultaneous readings. Imputation medians came from training data for validation and from the combined development set for testing.",
  role:"Linked the two simulated data sources, engineered the vital sign features, compared six model specifications, and prepared the analysis report.",
- finding:"Baseline logistic regression had the lowest validation error (0.1917). Its test Brier score was 0.1938 and its AUROC was 0.769. Adding vital signs raised its test error to 0.2059. Only about a quarter of the cohort had each early vital sign.",
+ finding:"Baseline logistic regression had the lowest validation error (0.1917). Its test Brier score was 0.1938 and its AUROC was 0.769. Adding vital signs raised its test error to 0.2059. Only about a quarter of the cohort had each vital sign.",
  limit:"Admission and event timestamps were unavailable. Some readings may have occurred after deterioration. A single split of simulated data cannot establish clinical usefulness.",
  next:"Define a prediction time, exclude post-event observations, and evaluate discrimination and calibration on independent data.",
  lab:"Compare prediction models",caption:"Internal validation · Synthetic data",source:"Original prediction report, Table 1 and Figures 1–3. Follow-up analyses use the same split and recomputed logistic predictions."
  },
  mediation:{
- slug:"night-shift",title:"Night Shift Work and Thyroid Nodules",short:"Night shifts and nodules",type:"Occupational health · Research collaboration",date:"Observational study",field:"Causal mediation",
+ slug:"night-shift",title:"Causal Mediation Analysis of Night Shift Work and Thyroid Nodules",short:"Night shifts and nodules",type:"Occupational health · Research collaboration",date:"Observational study",field:"Causal mediation",
  compact:"Occupational health · Collaboration",tiny:"Shift work · Collaboration",
  skills:{
   "Python": "The Python workflow used NumPy and statsmodels for the mediator and outcome models, with ultrasound coding checked against the source grades.",
@@ -84,25 +84,25 @@ const studies = {
   "Sensitivity analysis": "The extended adjustment set and the shift-by-oxidative-stress interaction tested dependence on modeling assumptions.",
   "R Markdown": "The report documents coding decisions, fitted models, and resampling. The displayed estimates come from the Python analysis."
 },
- summary:"An occupational health study of 309 workers tested whether the oxidative stress index could help explain differences in benign thyroid nodule grade between night and day workers. Limited overlap between groups complicates that interpretation.",
+ summary:"In 309 workers, the study examined whether oxidative stress could help explain differences in thyroid nodule grade between shifts. The manuscript is in preparation. Limited overlap between groups complicates that interpretation.",
  question:"How sensitive is the estimated indirect pathway to modeling choices?",
  why:"Oxidative stress could link shift schedules to ultrasound findings. Estimating that pathway requires careful outcome coding, comparable exposure groups, and explicit assumptions about timing.",
  data:"The 309 workers included 110 on night shifts and 199 on day shifts. The outcome contrasted ultrasound grades II–III (116 workers) with grade I. This outcome describes benign nodule grade.",
  method:"The analysis paired a linear model for the oxidative stress index (OSI) with a logistic outcome model. The main specification adjusted for age, sex, BMI, marital status, and alcohol use.",
  build:"The Python workflow used 24-point Gauss–Hermite quadrature and resampled workers 2,000 times. Percentile intervals use 1,995 successful fits for each adjusted specification. A sensitivity analysis examined a shift-by-OSI interaction.",
- role:"Reconciled the reversed ultrasound coding with the study team, contributed modeling code and run checks, documented the workflow in R Markdown, and helped prepare figures and manuscript text.",
+ role:"As first author, I am writing the manuscript. I checked the ultrasound grades with the study team, contributed Python code for the mediation models, verified the results and prepared figures and an R Markdown report.",
  finding:"The main model estimated an indirect difference of 9.29 percentage points (95% interval 3.87 to 14.68). The total difference was 10.26 points (−0.95 to 21.81). The data leave considerable uncertainty about the overall contrast.",
  limit:"Measurement order is uncertain and unmeasured confounding is plausible. For 33 of 110 night workers, OSI fell outside the observed day-worker range. The pathway estimates depend on extrapolation.",
  next:"Use repeated measurements to establish temporal order and assess the pathway in workers with overlapping OSI values.",
  lab:"Explore the proposed pathways",caption:"Observational study · Model-based differences",source:"November 5 analysis, Python mediation and sensitivity tables. Only group-level summaries are shown."
  },
  thyroid:{
- slug:"thyroid-genomics",title:"Thyroid Cancer Genomics",short:"Thyroid cancer genomics",type:"Cancer genomics · Research collaboration",date:"Feb 2023 – Oct 2024",field:"Cancer genomics",
+ slug:"thyroid-genomics",title:"Single-Cell and Bulk Transcriptomic Analysis of GAS6–AXL Signaling in Thyroid Cancer",short:"Thyroid cancer genomics",type:"Cancer genomics · Research collaboration",date:"Feb 2023 – Oct 2024",field:"Cancer genomics",
  compact:"Cancer genomics · Collaboration",tiny:"Genomics · Collaboration",
  skills:{
-  "Genomic data interpretation": "Interpreted the team’s findings across single-cell profiles and bulk tissue comparisons, keeping cell counts separate from specimen counts.",
+  "Transcriptomic analysis": "Contributed to the computational analysis and helped interpret findings across single-cell profiles and bulk tissue comparisons.",
   "Survival interpretation": "Considered the association between AXL expression and overall survival in the context of an exploratory eight-gene screen.",
-  "Manuscript editing": "Contributed to manuscript editing as the third listed author. The team conducted the sequencing analyses and laboratory experiments."
+  "Manuscript editing": "As third author, I helped interpret the computational results and revise the manuscript. The laboratory team analyzed the wet-lab data."
 },
  summary:"Single-cell and bulk tissue analyses identified GAS6–AXL signaling as a candidate pathway between fibroblasts and tumor cells. An exploratory survival analysis examined the clinical relevance of AXL expression.",
  question:"Which signals between fibroblasts and tumor cells merit further study?",
@@ -110,14 +110,14 @@ const studies = {
  data:"The team examined seven tumor and six adjacent specimens in the single-cell analysis. A separate TCGA comparison included 505 tumor and 59 normal tissue samples.",
  method:"The team used Seurat for cell annotation, CellPhoneDB to explore ligand–receptor interactions, and DESeq2 for tissue-level expression analysis. Survival comparisons used median gene expression splits.",
  build:"The analysis moved from annotated cell types to candidate interactions. The team then screened eight genes using Kaplan–Meier curves and log-rank tests.",
- role:"Third listed author on the collaborative manuscript. Contributed to interpretation of the findings and manuscript editing. The team carried out the sequencing analyses and laboratory experiments.",
+ role:"As third author, I contributed to the computational analysis of transcriptomic data, helped interpret the findings and revised the manuscript. The laboratory team conducted the wet-lab experiments and analyzed those results.",
  finding:"Higher AXL expression was associated with poorer overall survival in the team’s exploratory analysis. The result motivates further study of the GAS6–AXL pathway.",
  limit:"A median split loses expression information. Screening several genes raises the risk of false positives. A survival association alone cannot establish a signaling mechanism.",
  next:"Test a prespecified model with continuous expression in an independent cohort and assess sensitivity to clinical covariates.",
  lab:"Trace the evidence across assays",caption:"Manuscript collaboration · Team analysis",source:"Collaborative manuscript, Figures 1–3 and S2. The manuscript and laboratory figures are not distributed here."
  },
  glottic:{
- slug:"glottic-survival",title:"Glottic Cancer Survival Analysis",short:"Glottic cancer survival",type:"Weill Cornell Medicine · Oncology analysis",date:"2026",field:"Survival analysis",
+ slug:"glottic-survival",title:"Survival and Prognostic Modeling in Glottic Cancer",short:"Glottic cancer survival",type:"Weill Cornell Medicine · Oncology analysis",date:"2026",field:"Survival analysis",
  compact:"WCM · Oncology analysis",tiny:"WCM · Oncology",
  skills:{
   "R": "The survival package handles follow-up in months, counts deaths from any cause as events, and treats last contact as censoring.",
@@ -138,7 +138,7 @@ const studies = {
  lab:"Read the adjusted hazard ratios",caption:"Overall mortality · 95% confidence intervals",source:"Glottic cancer analysis, Section 4 and Table 1. Diagnostics and interval estimates are follow-up analyses."
  },
  nlp:{
- slug:"review-sentiment",title:"Transformer-Based Sentiment Analysis",short:"Review sentiment",type:"Wenzhou University · NLP application",date:"June 2023",field:"Natural language processing",
+ slug:"review-sentiment",title:"Transformer-Based Sentiment Analysis of Chinese Book Reviews",short:"Review sentiment",type:"Wenzhou University · NLP application",date:"June 2023",field:"Natural language processing",
  compact:"Wenzhou University · NLP",tiny:"Wenzhou · NLP",
  skills:{
   "Python": "Beautiful Soup and pandas supported collection and cleaning of 1,370 nonempty Chinese book reviews.",
