@@ -84,7 +84,7 @@ nav .active:after{content:'';position:absolute;bottom:-7px;left:0;right:0;height
 .filters{margin:28px 0;gap:10px}
 .filters button{border:1px solid #bccdcc;border-radius:22px;padding:7px 16px;font-size:14px}
 .filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
-article,.materials,.bodytext,.next{border-top:1px solid var(--line)}
+article,.bodytext,.next{border-top:1px solid var(--line)}
 article{padding:32px 0;position:relative}
 article>div{padding-right:155px}
 article .meta{font-size:14px}
@@ -105,9 +105,6 @@ footer p,.back{font-size:14px;margin-top:12px}
 .detail>.kicker{margin:40px 0 18px}
 .detail h1{font-size:clamp(43px,4.5vw,70px);max-width:970px;line-height:1.06}
 .detail h1,.feature h2,.narrative h2{text-wrap:balance}
-.pipeline{margin:20px 0}
-.pipeline h3{margin-bottom:12px}
-.pipeline p{font-size:14px}
 .detail>.meta{font-size:16px;margin:17px 0 35px}
 .layout,.bodytext{display:grid;gap:5%;align-items:start;grid-template-columns:.83fr 1.17fr}
 .layout>*{min-width:0}
@@ -121,8 +118,7 @@ footer p,.back{font-size:14px;margin-top:12px}
 .labtitle{padding:0 2px 15px}
 .lab h2{font-family:inherit;font-weight:600;font-size:21px;letter-spacing:-.02em;margin-bottom:5px}
 .bodytext{grid-template-columns:1fr 1fr;gap:7%;margin-top:55px;padding:46px 0}
-.bodytext h2{margin-top:16px}
-.materials{padding:30px 0}
+.bodytext h2{margin-top:0}
 .next{padding-top:25px;gap:16px;font-size:20px}
 .next span{margin-right:auto;color:var(--muted);font-size:14px}
 .panel{margin-top:18px}

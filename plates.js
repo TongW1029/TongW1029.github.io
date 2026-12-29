@@ -1,29 +1,29 @@
 const routes={
  km:[
  ['Read the plot','2 study groups','The image prompt asks the model to identify the time scale, name each group, and distinguish vertical drops from censoring ticks. Available risk counts help constrain the reconstruction.','lens'],
- ['Structure the output','Time + indicator','A strict schema requires a time and an event indicator for each observation. Valid JSON can still contain a visual error.','record'],
- ['Review a mark','Time 5 · Group B','The synthetic example deliberately labels a censoring mark as an event. Correcting the indicator removes an artificial drop while retaining the time at which follow-up ends.','tick'],
- ['Check the result','2 survival curves','Recompute the product of conditional survival probabilities and the log-rank test. The largest vertical difference from the reference checks reconstruction in this example.','kmplot']],
+ ['Validate the output','Time + indicator','The app checks for a numeric time and a binary event indicator. Open the records below the plot to see how a tick can pass validation even when it is coded as a death.','record'],
+ ['Review a mark','Time 5 · Group B','In the plot above, change the group B record at time 5 from an event to censoring. The estimated survival curve should no longer drop at that time.','tick'],
+ ['Check the result','2 survival curves','Recompute the product of conditional survival probabilities and the log-rank test. Use the overlay to check the largest gap between the reconstructed and reference curves.','kmplot']],
  virta:[
  ['Define eligibility','1,365 eligible','Of 1,567 source participants, 1,365 met the criteria for diabetes, kidney disease stage, and baseline eGFR. The trajectory and exposure analyses then used overlapping groups.','virta'],
- ['Anchor the window','1,323 with BHB','The first reading starts the 180-day clock. This retained 40 later starters beyond the 1,283 identifiable under a fixed enrollment window. Days without measurements do not count as zero.','window'],
- ['Model follow-up','2,872 measurements','The fully adjusted mixed model used 1,318 participants with complete covariates. A participant-specific intercept accounts for repeated measures within a person.','visit'],
+ ['Anchor the window','1,323 with BHB','The first beta-hydroxybutyrate (BHB) reading starts the 180-day window. This retained 40 later starters beyond the 1,283 identifiable under a fixed enrollment window. Days without measurements do not count as zero.','window'],
+ ['Model follow-up','2,872 measurements','The fully adjusted mixed model used 1,318 participants with complete covariates. A separate intercept for each person accounts for repeated measurements. Modeling time by visit allowed the two annual changes to differ.','visit'],
  ['Test sensitivity','869 with ≥90 days','Requiring at least 90 days of BHB readings reduced the adjusted sample to 869. The estimated annual slope was 3.52 mL/min/1.73 m², compared with 3.38 in the main model.','slope']],
  covid:[
- ['Link records','708,106 source rows','A left join preserved all 1,345 simulated baseline records after aggregation. Checks verified unique identifiers in the baseline and combined tables, unchanged row order, and disjoint evaluation sets.','covid'],
+ ['Link records','708,106 source rows','I summarized simultaneous readings by their median. A left join preserved all 1,345 simulated hospitalizations, with one row per patient and no overlap between evaluation sets.','covid'],
  ['Define features','32 added variables','Five vital signs contributed six summaries each. Two additional variables captured the shares of readings with low oxygen saturation or rapid breathing. Each window began with the first recorded measurement.','features'],
  ['Separate patients','807 / 269 / 269','Stratified sampling separated training, validation, and test patients. Median imputation used only the corresponding training or development sample.','split'],
  ['Assess probabilities','129 test events','The held-out evaluation compares the Brier score, ranking, and calibration. Paired resampling keeps both predictions for each patient together so uncertainty reflects their dependence.','cal']],
  mediation:[
- ['Define shifts','309 workers','The comparison includes 110 night workers and 199 day workers. The exposure is the observed shift schedule.','mediation'],
- ['Verify the outcome','116 higher grades','Ultrasound grades II and III form the higher-grade group. Reconciliation confirmed the original result field had the opposite direction to the analytic indicator.','ultrasound'],
- ['Assess overlap','33 of 110','Thirty-three night workers had oxidative stress values outside the range seen among day workers. Counterfactual comparisons in this region require extrapolation.','overlap'],
- ['Quantify uncertainty','1,995 successful fits','Each bootstrap draw resampled workers once and used the same draw for the mediator and outcome models. Five adjusted fits failed out of 2,000 attempts.','indirect']],
+ ['Outcome harmonization','116 higher grades','The original indicator ran in the opposite direction to the ultrasound grades. We checked it against the source records and coded grades II–III as the higher-grade outcome.','ultrasound'],
+ ['Mediation modeling','309 workers','We estimated how night work related to the oxidative stress index (OSI), then modeled the probability of a higher nodule grade using both shift and OSI.','mediator'],
+ ['Overlap assessment','33 of 110 outside range','For 33 night workers, no day worker had an OSI value that high or low. The comparison for these workers depends on extrapolation.','overlap'],
+ ['Robustness checks','1,995 of 2,000 fits','We resampled workers jointly for both models. The adjusted bootstrap interval used 1,995 successful fits. We also varied the covariates and tested a shift-by-OSI interaction.','indirect']],
  thyroid:[
  ['Profile cells','13 specimens','Seven tumor and six adjacent specimens contributed 111,952 cells after quality control. The team annotated seven cell populations, including fibroblasts and malignant cells.','thyroid'],
  ['Identify signals','GAS6 and AXL','CellPhoneDB identified GAS6 in fibroblasts and its receptor AXL in malignant cells as a candidate signaling pair. Expression alone cannot establish that signaling occurred.','scope'],
  ['Compare tissues','564 TCGA samples','The team compared 505 tumors with 59 normal samples in TCGA. Eight genes, including GAS6 and AXL, appeared both in the cell communication analysis and among genes with higher expression in tumors.','tissue'],
- ['Relate to survival','8 candidate genes','For each of the eight genes, a log-rank test compared survival above and below the median expression level. Higher AXL expression was associated with poorer overall survival. An independent cohort would help assess whether the association replicates.','genes']],
+ ['Relate to survival','8 candidate genes','For each of the eight genes, a log-rank test compared survival above and below the median expression level. Higher AXL expression was associated with poorer overall survival. Eight comparisons make this an exploratory finding.','genes']],
  glottic:[
  ['Define survival','4,422 records','Follow-up runs from diagnosis to death or last contact. Both cancer and other causes of death count as events in the overall survival endpoint.','glottic'],
  ['Handle missingness','4,285 complete cases','The fitted model excluded 137 incomplete records. Its 619 deaths provide the event information for estimating hazard ratios.','complete'],
@@ -32,7 +32,7 @@ const routes={
  nlp:[
  ['Collect reviews','3 books','Beautiful Soup and pandas supported collection and cleaning. Counts refer to nonempty review rows across the three collections.','nlp'],
  ['Audit the text','1,363 distinct texts','Trimming whitespace reduced 1,370 entries to 1,363 distinct strings. Repeated text alone does not establish duplicate reviewers.','books'],
- ['Retrieve a review','Single text input','MySQL supports filters and pagination for browsing. The classifier reads one review from a separate CSV by row number.','recordtext'],
+ ['Retrieve a review','Single text input','MySQL supports filters and pagination for browsing. For inference, the original app retrieved the selected text from a separate CSV.','recordtext'],
  ['Inspect inference','Label and score','Streamlit presents the original review alongside the pretrained model output. The score describes this prediction. Assessing accuracy requires independently labeled reviews.','label']]
 };
 function miniFigure(kind){
@@ -45,7 +45,7 @@ function miniFigure(kind){
  const ink='#25476a',gold='#ad6a2a',teal='#107b77';
  const ratios={split:[807,269,269],overlap:[33,77],complete:[4285,137],tissue:[505,59],books:[461,448,461]};
  const intervals={stage:[[1.49,1.15,1.94],[1.96,1.65,2.33]],slope:[[3.38,2.96,3.81],[3.39,2.97,3.81],[3.42,2.98,3.86],[3.52,3.02,4.02]],indirect:[[9.29,3.87,14.68],[.97,-11.76,13.68],[10.26,-.95,21.81]],timehr:followup.hr.slice(0,2)};
- const linesByType={virta:['1,567 screened','1,365 eligible'],covid:['708,106 rows','1,345 admissions'],mediation:['110 night shifts','199 day shifts'],ultrasound:['193 lower grades','116 higher grades'],thyroid:['7 tumor · 6 adjacent','111,952 cells'],scope:['Fibroblasts · GAS6','Tumor cells · AXL'],glottic:['4,422 records','137 incomplete'],nlp:['3 books','1,370 reviews']};
+ const linesByType={virta:['1,567 screened','1,365 eligible'],covid:['708,106 rows','1,345 admissions'],ultrasound:['193 lower grades','116 higher grades'],thyroid:['7 tumor · 6 adjacent','111,952 cells'],scope:['Fibroblasts · GAS6','Tumor cells · AXL'],glottic:['4,422 records','137 incomplete'],nlp:['3 books','1,370 reviews']};
  if(linesByType[kind]){
   const [a,b]=linesByType[kind];g=path('M12 52H168','#9abcb9',1)+t(90,36,a,15)+t(90,78,b,16,teal)
  }else if(ratios[kind]){
@@ -57,6 +57,9 @@ function miniFigure(kind){
   const v=intervals[kind],left=Math.min(...v.map(r=>r[1]))-.2,right=Math.max(...v.map(r=>r[2]))+.2;
   const x=n=>14+152*(n-left)/(right-left);
   g=v.map(([pt,l,h],i)=>{const y=(i+1)*106/(v.length+1);return path(`M${x(l)} ${y}H${x(h)}`,i%2?ink:teal,2.5)+dot(x(pt),y,5,i%2?ink:teal)}).join('');
+ }else if(kind==='mediator'){
+  g=path('M23 76L90 25L157 76',teal,2)+path('M23 76H157',ink,1.5,'stroke-dasharray="4 3"')+
+    dot(23,76,6,ink)+dot(90,25,6,teal)+dot(157,76,6,ink)+t(90,13,'OSI',13,teal)+t(23,97,'Shift')+t(156,97,'Grade')
  }else if(kind==='window'){
   const end=179;
   g=path('M16 46H164',ink,1)+path('M16 46H164',teal,6,'stroke-dasharray="2 4"')+dot(16,46,6)+dot(164,46,6,gold)+t(20,72,0)+t(155,72,end)+t(90,28,'Days',14)

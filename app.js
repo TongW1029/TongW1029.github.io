@@ -29,20 +29,19 @@ function project(k){
  <div class="meta">${s.affiliation?esc([s.authorship,s.affiliation].join(' · '))+' · <span class="keep-word">'+esc(s.date)+'</span>':s.field}</div></div></div>
  <div class="layout"><div class="narrative"><h2>${s.question}</h2><p>${s.why}</p>
  <h3>My contribution</h3><p>${s.role}</p>${s.award?`<div class="award">${s.award}</div>`:''}
- ${skillRow(k,'detail')}${demoLink(k,true)}${k==='km'?'<div class="pipeline"><h3>From pixels to a test</h3><div class="tabs"></div><p></p></div>':''}${s.url?`<a class="source" href="${s.url}">View code on GitHub ${icon('up')}</a>`:''}</div>
+ ${methodSummary(s)}${demoLink(k,true)}${s.url?`<a class="source" href="${s.url}">View code on GitHub ${icon('up')}</a>`:''}</div>
  <section class="lab"><div class="labtitle"><h2>${s.lab}</h2><div class="meta">${s.caption}</div></div><div class="figure" data-chart="${k}"></div></section></div>
  ${workflow(k)}
  ${(k==='km'||k==='nlp')?'<div id="experiments" class="detail-demo"></div>':''}
- <div class="bodytext"><section><div class="kicker">Study design</div><h2>Data and methods</h2><p>${s.data}</p><p>${s.method}</p><h3>${k==='thyroid'?'Survival analysis':'Technical implementation'}</h3><p>${s.build}</p></section>
- <section><div class="kicker">Interpretation</div><h2>Key findings</h2><p>${s.finding}</p><h3>Limitations</h3><p>${s.limit}</p><h3>Next steps</h3><p>${s.next}</p></section></div>
+ <div class="bodytext"><section><h2>Data and methods</h2><p>${s.data}</p><p>${s.method}</p></section>
+ <section><h2>Key findings</h2><p>${s.finding}</p><h3>Limitations</h3><p>${s.limit}</p></section></div>
  ${extension(k)}
- <div class="materials"><h3>Research materials</h3><p>${s.source}${s.url?` · <a class="source" href="${s.url}">Source code ${icon('up')}</a>`:''}</p></div>
  ${next!==k?`<a class="next" href="${link(next)}"><span>Next project</span>${studies[next].short} ${icon('arrow')}</a>`:''}</main>`
 }
 function start(){
  $('#app').innerHTML=head+(id?project(id):overview())+foot;
- initPlates();initSkills();
- if($('.detail-demo'))mountExperiment($('.detail-demo'),[id]);
+ initPlates();
+ if($('.detail-demo'))mountExperiment($('.detail-demo'),id);
  const locate=$('.locate');
  if(locate)locate.onclick=()=>{
   const b=$$('.lab .tabs button')[Number(locate.dataset.tab)];
@@ -53,13 +52,6 @@ function start(){
  $('nav').onclick=()=>{menu.setAttribute('aria-expanded',false);$('nav').classList.remove('open')};
  document.addEventListener('keydown',e=>{if(e.key==='Escape')$('nav').click()});
  $$('[data-chart]').forEach(el=>charts[el.dataset.chart](el,!id));
- if($('.pipeline')){
-   tabs($('.pipeline .tabs'),['1 · Image','2 · LLM','3 · JSON','4 · Review'],i=>{
-    $('.pipeline p').textContent=['Start with a two-arm plot. Follow group B to time 5. The small vertical mark indicates a censored observation.','The Python app sends the image and reading instructions to a multimodal model. This offline walkthrough simulates a single reading error without invoking an API.','The schema stores each group as a list of observations. The initial proposal miscodes the censoring mark as event = 1. Open the JSON below the chart to inspect it.','Set the indicator to censored (event = 0). Compare the reconstructed trace with the original and check the log-rank statistic again.'][i];
-    $$('.lab .figtop button')[[0,1,1,2][i]].click();
-    $('.lab details').open=i===2;
-   },0)
-  }
  if(!id){
   initSurface();
   function active(){

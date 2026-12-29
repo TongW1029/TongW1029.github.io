@@ -21,13 +21,16 @@ function byline(k){
  if(s.partner) return id
    ? `In collaboration with <strong class="partner institution">${esc(s.partner)}</strong>`
    : `<strong class="partner institution">${esc(s.type)}</strong>`;
- return esc(deck[k][0]).replace('Virta Health','<strong class="partner">Virta Health</strong>');
+ const by=deck[k][0];
+ if(id && k==='virta')return `<strong class="partner">Virta Health</strong> · Project Manager · ${esc(s.date)}`;
+ if(id && (by.startsWith(cornell)||k==='nlp'))return esc(by.split(' · ')[0]+' · '+s.date);
+ return esc(by).replace('Virta Health','<strong class="partner">Virta Health</strong>');
 }
 const pdfs=[profile.primary,profile.primary==='ml'?'bio':'ml'].map(key=>[config.cvs[key],key==='ml'?'Machine Learning':'Biostatistics']).filter(([file])=>/^[a-z0-9_-][a-z0-9_.-]*\.pdf$/i.test(file||''));
 const pdfLink=([href,label],compact=false)=>`<a href="${href}${config.pdfVersions?.[href]?'?v='+config.pdfVersions[href]:''}" class="cvlink" target="_blank" rel="noopener" aria-label="View ${label} CV (PDF)" title="${label} CV · PDF">${compact?'CV':'CV · '+label} ${icon('up')}</a>`;
-const socials=`<div class="social"><a href="https://github.com/TongW1029">GitHub ${icon('up')}</a><a href="${mail}">Email ${icon('up')}</a><a href="https://www.linkedin.com/in/tong-wu1029">LinkedIn ${icon('up')}</a></div>`;
+const socials=(showEmail=true)=>`<div class="social"><a href="https://github.com/TongW1029">GitHub ${icon('up')}</a>${showEmail?`<a href="${mail}">Email ${icon('up')}</a>`:''}<a href="https://www.linkedin.com/in/tong-wu1029">LinkedIn ${icon('up')}</a></div>`;
 const head=`<a class="skip" href="#main">Skip to content</a><header><div class="wrap shell"><a class="brand" href="${home}">${logo}</a><button aria-label="Menu" aria-controls="nav" aria-expanded="false" class="menu">${icon('menu')}</button><nav id="nav"><a href="${id?home:''}#about">About</a><a href="${id?home:''}#research" class="${id?'active':''}">Research</a>${pdfs.length?pdfLink(pdfs[0],true):''}<a href="#contact">Contact</a></nav></div></header>`;
-const foot=`<footer id="contact"><div class="wrap"><div><h2>Education &amp; Contact</h2><p><strong>${cornell}</strong> · M.S. in Biostatistics and Data Science<br><strong>Wenzhou University</strong> · B.S. in Data Science and Big Data Technology</p></div><div><a class="address" href="${mail}">tow4004@med.cornell.edu</a>${socials}</div><a class="back" href="#top">Back to top ↑</a></div></footer>`;
+const foot=`<footer id="contact"><div class="wrap"><div><h2>Education &amp; Contact</h2><p><strong>${cornell}</strong> · M.S. in Biostatistics and Data Science<br><strong>Wenzhou University</strong> · B.S. in Data Science and Big Data Technology</p></div><div><a class="address" href="${mail}">tow4004@med.cornell.edu</a>${socials(false)}</div><a class="back" href="#top">Back to top ↑</a></div></footer>`;
 function demoLink(k,here=false){
  return ['km','nlp'].includes(k)?`<a class="demolink" href="${here?'':link(k)}#experiments">Interactive demo ${icon(here?'down':'up')}</a>`:''
 }
@@ -57,8 +60,8 @@ function overview(){
  <div class="program">M.S. in Biostatistics and Data Science<br>${cornell}</div>
  <p>${esc(profile.intro).replaceAll("Virta Health",'<strong class="partner">Virta Health</strong>').replaceAll("\n\n","</p><p>")}</p>
  ${gold(true)}
- <div class="biolinks"><div class="resume-links">${pdfs.map(row=>pdfLink(row)).join('')}</div>${socials}</div></div>
- <figure class="surface"><canvas aria-hidden="true"></canvas><figcaption><span>Longitudinal trajectories <i>·</i> Illustration</span><button type="button" class="motion" aria-label="Pause animation">Ⅱ</button></figcaption></figure>
+ <div class="biolinks"><div class="resume-links">${pdfs.map(row=>pdfLink(row)).join('')}</div>${socials()}</div></div>
+ <figure class="surface" aria-label="Illustration of longitudinal trajectories"><canvas aria-hidden="true"></canvas><button type="button" class="motion" aria-label="Pause animation">Ⅱ</button></figure>
  </div></section>
  <section class="wrap collection" id="research"><h2 id="selected">Selected Research</h2><div class="papers">${order.slice(0,4).map(story).join('')}</div></section>
  ${order.length>4?`<section class="wrap more"><h2>Additional Research &amp; Projects</h2>${order.slice(4).map((key,i)=>story(key,i+4)).join('')}</section>`:''}</main>`
